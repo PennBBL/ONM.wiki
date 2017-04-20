@@ -1,0 +1,39 @@
+# **How to Draw Olfactory Sulci on MPRAGE in ImageJ**
+
+# Setting up ImageJ:
+
+* **Desktop Application:**
+  * Download using the link: 
+[ImageJ Download Page](https://imagej.nih.gov/ij/download.html)
+* **Using on monstrum:**
+  * 
+
+# Create Coronal Sliced MPRAGE:
+
+1) Open the participant’s MPRAGE in ImageJ (MPRAGE path:) 
+`/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/nifti/*MPRAGE_TI1110_ipat2_moco3.nii.gz`
+2) Move to the middle of the axial sliced image and click Image > Adjust > Brightness/Contrast and then select Auto and Apply.
+3) Image > Transform > Flip Vertically
+4) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
+5) Image > Stacks > Reslice. Output Spacing 1.000. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the axial image to a sagittal view.
+6) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Use the AC/PC to straighten the sagittal slice so that the bottom of the AC lines up with the top of the PC. Click OK.
+7) Image > Stacks > Reslice. Output spacing: 0.938. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the sagittal image to a coronal view.
+8) Image > Transform > Rotate 90 Degrees Right.
+9) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
+10) File > Save As > Tiff. Save the coronal image in the participant’s MPRAGE sulci directory (/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/sulci/) with the file name 00“scanid”_Coronal_AC_PC_MPRAGE.tif
+
+
+# Draw and Measure Sulci:
+
+1) Open the participant’s coronal sliced MPRAGE created in the previous step in ImageJ.
+2) Press Shift + Command + H and it will open the orthogonal view or select Image > Stacks > Orthogonal Views.
+3) Move up/down through the axial image until the eyeballs are at their widest. Click the cursor at the posterior most point of the eyeballs and note the slice number on the coronal slice. Click the cursor at the anterior most point of the temporal horn in the same axial slice. Note the slice number on the coronal slice.
+4) Close the orthogonal view by clicking the red close button on the sagittal and axial views.
+5) Open the ROI Manager by either pressing command + T or Analyze > Tools > ROI Manager.
+6) Right click on the line tool in the toolbar and select Segmented Line.
+7) Begin drawing the sulci starting at the slice you noted that corresponds to the posterior most point of the eyeballs.
+8) Draw by clicking once at the desired starting point (the superior most point of the sulcus) to begin the line, clicking once at each turning point as you move down the sulcus. Double click the mouse to end the line. 9) Click Add in the ROI Manager or command + T to record the line.
+10) Continue onto the next slice by clicking once on the coronal image to disengage the line, and moving one slice to the right. Follow step 18 on each subsequent slice until you reach the slice number that corresponded to the anterior most point of the temporal pole on the axial image.
+11) Select all the lines drawn for the sulci and click Measure on the ROI Manager. Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window.
+12) Follow steps 17-20 again for the opposite hemisphere, being careful to only measure and summarize the lines from that hemisphere.
+13) Once you are finished drawing the sulci for both hemispheres, select all the lines in the ROI Manager, then click More > Save and save the ROI Manager data in the participant’s MPRAGE/sulci directory under 00“scanid”_RoiSet_“yourinitials”.zip
