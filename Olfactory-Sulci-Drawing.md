@@ -100,11 +100,14 @@ Ending Slice Example:
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step18_end_slice_right_sulci.png)
 
-11) Select all the lines drawn for the sulci and click Measure on the ROI Manager. Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window.  
-
-   **Note:** In ImageJ it is in radiological orientation so that "right is left" and "left is right". So when you draw lines on the right side of the image these are the **left hemisphere sulci**
+11) Select all the lines drawn for the sulci and click Measure on the ROI Manager. 
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step20_selecting_left_sulci.png)
+
+Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window.  
+
+   **Note:** In ImageJ images are in radiological orientation so that "right is left" and "left is right". So when you draw lines on the right side of the image these are the **left hemisphere sulci**
+
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step20_getting_measurements.png)
 
 12) Follow steps 7-10 again for the opposite hemisphere, being careful to only measure and summarize the lines from that hemisphere.
