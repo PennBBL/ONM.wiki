@@ -11,24 +11,44 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
   * Run using the following command in the command line:  
   `/import/monstrum/Applications/Fiji.app/ImageJ-linux64`
 
+* **ImageJ User basics:**
+  * Use the slider window at the bottom of the open image to move through slices. Depending on your computer set up you may be able to also use your right and left arrow keys.
+  * To make the image larger or smaller use the up (larger) or down (smaller) arrow keys on your keyboard. This is a little glitchy and you will often need to click inside the image itself (i.e. click on the brain) and perhaps draw a line first before the window is active and you will be able to change the size of the image window.
+  * The segmented line tool used to draw lines representing sulcal length is used as follows- click once to begin drawing a line at the origin point you wish to start the line. Once this is done, you'll notice a line now follows your cursor, you can click again to add a "segment" i.e. change the direction of the line, or add a "waypoint". To end a line, double click where you wish to end the line. You can now move the line in any direction using your arrow keys, however if you have drawn your sulci line correctly you shouldn't have to move it ;)  
+  * The slice you are currently on you can tell by the upper left portion of the image. For example if it says 129/256 that means that the image has a total of 256 slices and you are currently on number 129.
+
+
 # Create Coronal Sliced MPRAGE:
 
-1) Open the participant’s MPRAGE in ImageJ (MPRAGE path:) 
-`/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/nifti/*MPRAGE_TI1110_ipat2_moco3.nii.gz`
+1) Open the participant’s MPRAGE in ImageJ by clicking File > Open then selecting the nifti image you wish to open. This will open the image in axial orientation. (MPRAGE path:)  
+
+   `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/nifti/*MPRAGE_TI1110_ipat2_moco3.nii.gz`
+
+
 2) Move to the middle of the axial sliced image and click Image > Adjust > Brightness/Contrast and then select Auto and Apply.
+
+
 3) Image > Transform > Flip Vertically
 4) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
 5) Image > Stacks > Reslice. Output Spacing 1.000. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the axial image to a sagittal view.
-6) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Use the AC/PC to straighten the sagittal slice so that the bottom of the AC lines up with the top of the PC. Click OK.
+6) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Use the AC/PC to straighten the sagittal slice so that the bottom of the AC lines up with the top of the PC. Click OK.  
+
+    * For more information on AC PC alignment see the following webpage:
+  [AC PC Line](http://imaging.mrc-cbu.cam.ac.uk/imaging/FindingCommissures)
+
 7) Image > Stacks > Reslice. Output spacing: 0.938. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the sagittal image to a coronal view.
 8) Image > Transform > Rotate 90 Degrees Right.
 9) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
-10) File > Save As > Tiff. Save the coronal image in the participant’s MPRAGE sulci directory (/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/sulci/) with the file name 00“scanid”_Coronal_AC_PC_MPRAGE.tif
+
+
+10) File > Save As > Tiff. Save the coronal image in the participant’s MPRAGE sulci directory (which you may have to create) with the file name 00“scanid”_Coronal_AC_PC_MPRAGE.tif. For example:  
+
+  `  /import/monstrum/ONM/subjects/80289_10243/4_MPRAGE_TI1110_ipat2_moco3/sulci/0010243_Coronal_AC_PC_MPRAGE.tif`
 
 
 # Draw and Measure Sulci:
 
-1) Open the participant’s coronal sliced MPRAGE created in the previous step in ImageJ.
+1) Open the participant’s coronal sliced MPRAGE tif file created in the previous step in ImageJ.
 2) Press Shift + Command + H and it will open the orthogonal view or select Image > Stacks > Orthogonal Views.
 3) Move up/down through the axial image until the eyeballs are at their widest. Click the cursor at the posterior most point of the eyeballs and note the slice number on the coronal slice. Click the cursor at the anterior most point of the temporal horn in the same axial slice. Note the slice number on the coronal slice.
 4) Close the orthogonal view by clicking the red close button on the sagittal and axial views.
