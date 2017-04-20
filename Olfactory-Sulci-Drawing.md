@@ -1,4 +1,6 @@
-# **How to Draw Olfactory Sulci on MPRAGE in ImageJ**
+# **How to Draw Olfactory Sulci**
+
+This wiki details the steps to hand draw olfactory sulci on structural MPRAGE scans in the application ImageJ for ONM. This is done to obtain mean length of olfactory sulci.
 
 # Setting up ImageJ:
 
