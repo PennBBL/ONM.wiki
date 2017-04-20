@@ -104,7 +104,7 @@ Ending Slice Example:
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step20_selecting_left_sulci.png)
 
-Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window.  
+Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window. The measurement you will specifically use is the Mean Length reported in the summarized table.   
 
    **Note:** In ImageJ images are in radiological orientation so that "right is left" and "left is right". So when you draw lines on the right side of the image these are the **left hemisphere sulci**
 
