@@ -6,7 +6,8 @@
   * Download using the link: 
 [ImageJ Download Page](https://imagej.nih.gov/ij/download.html)
 * **Using on monstrum:**
-  * 
+  * Run using the following command in the command line:  
+  `/import/monstrum/Applications/Fiji.app/ImageJ-linux64`
 
 # Create Coronal Sliced MPRAGE:
 
