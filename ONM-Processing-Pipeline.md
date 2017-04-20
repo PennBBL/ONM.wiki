@@ -1,1 +1,0 @@
-# ONM Imaging Processing Pipeline:
