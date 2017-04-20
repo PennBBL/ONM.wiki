@@ -17,6 +17,7 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
   * The segmented line tool used to draw lines representing sulcal length is used as follows- click once to begin drawing a line at the origin point you wish to start the line. Once this is done, you'll notice a line now follows your cursor, you can click again to add a "segment" i.e. change the direction of the line, or add a "waypoint". To end a line, double click where you wish to end the line. You can now move the line in any direction using your arrow keys, however if you have drawn your sulci line correctly you shouldn't have to move it ;)  
   * The slice you are currently on you can tell by the upper left portion of the image. For example if it says 129/256 that means that the image has a total of 256 slices and you are currently on number 129.
 
+![](https://github.com/PennBBL/ONM/blob/master/basics_slice_number.png)
 
 # Create Coronal Sliced MPRAGE:
 
@@ -24,22 +25,32 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
 
    `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*MPRAGE_TI1110_ipat2_moco3/nifti/*MPRAGE_TI1110_ipat2_moco3.nii.gz`
 
+![](https://github.com/PennBBL/ONM/blob/master/step1.png)
 
 2) Move to the middle of the axial sliced image and click Image > Adjust > Brightness/Contrast and then select Auto and Apply.
 
+![](https://github.com/PennBBL/ONM/blob/master/step2.png)
 
 3) Image > Transform > Flip Vertically
 4) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
+
+![](https://github.com/PennBBL/ONM/blob/master/step4.png)
+
 5) Image > Stacks > Reslice. Output Spacing 1.000. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the axial image to a sagittal view.
 6) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Use the AC/PC to straighten the sagittal slice so that the bottom of the AC lines up with the top of the PC. Click OK.  
 
     * For more information on AC PC alignment see the following webpage:
   [AC PC Line](http://imaging.mrc-cbu.cam.ac.uk/imaging/FindingCommissures)
 
+![](https://github.com/PennBBL/ONM/blob/master/ac_pc.png)
+
+![](https://github.com/PennBBL/ONM/blob/master/step6.png)
+
 7) Image > Stacks > Reslice. Output spacing: 0.938. Start at: Left. Click Flip vertically and Avoid interpolation. Then click OK, this will reslice the sagittal image to a coronal view.
 8) Image > Transform > Rotate 90 Degrees Right.
 9) Image > Transform > Rotate. Interpolation: Bilinear. Click Preview. Then rotate the image so that it’s straight and click OK.
 
+![](https://github.com/PennBBL/ONM/blob/master/step9.png)
 
 10) File > Save As > Tiff. Save the coronal image in the participant’s MPRAGE sulci directory (which you may have to create) with the file name 00“scanid”_Coronal_AC_PC_MPRAGE.tif. For example:  
 
