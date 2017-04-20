@@ -60,14 +60,45 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
 # Draw and Measure Sulci:
 
 1) Open the participant’s coronal sliced MPRAGE tif file created in the previous step in ImageJ.
-2) Press Shift + Command + H and it will open the orthogonal view or select Image > Stacks > Orthogonal Views.
-3) Move up/down through the axial image until the eyeballs are at their widest. Click the cursor at the posterior most point of the eyeballs and note the slice number on the coronal slice. Click the cursor at the anterior most point of the temporal horn in the same axial slice. Note the slice number on the coronal slice.
+2) Press Shift + Command + H and it will open the orthogonal view or select Image > Stacks > Orthogonal Views (this essentially opens all views- axial, sagittal, and axial all at once and will move through the image slices the same way in all three orientations).
+3) Move up/down through the axial image until the eyeballs are at their widest. Click the cursor at the posterior most point of the eyeballs and note the slice number on the coronal slice (this is your beginning slice, write this down somewhere, in this case it is 69). 
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_beginning_slice_axial_view.png)
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_beginning_slice_coronal_view.png)
+
+Click the cursor at the anterior most point of the temporal horn in the same axial slice. Note the slice number on the coronal slice (this is your ending slice, also write this down, in this case it is 85).
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_end_slice_axial_view.png)
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_end_slice_coronal_view.png)
+
 4) Close the orthogonal view by clicking the red close button on the sagittal and axial views.
 5) Open the ROI Manager by either pressing command + T or Analyze > Tools > ROI Manager.
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step15.png)
+
 6) Right click on the line tool in the toolbar and select Segmented Line.
-7) Begin drawing the sulci starting at the slice you noted that corresponds to the posterior most point of the eyeballs.
-8) Draw by clicking once at the desired starting point (the superior most point of the sulcus) to begin the line, clicking once at each turning point as you move down the sulcus. Double click the mouse to end the line. 9) Click Add in the ROI Manager or command + T to record the line.
-10) Continue onto the next slice by clicking once on the coronal image to disengage the line, and moving one slice to the right. Follow step 18 on each subsequent slice until you reach the slice number that corresponded to the anterior most point of the temporal pole on the axial image.
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step16.png)
+
+7) Begin drawing the sulci starting at the slice you noted that corresponds to the posterior most point of the eyeballs (called "beginning slice" in step 3 part 1).
+
+Beginning Slice Example:
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step17_beginning_slice_right_sulci.png)
+
+8) Draw by clicking once at the desired starting point (the superior most point of the sulcus) to begin the line, clicking once at each turning point as you move down the sulcus. Double click the mouse to end the line.  
+
+Middle Slice Example:
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step18_middle_slice_right_sulci.png)
+
+
+Ending Slice Example:
+
+![](https://github.com/PennBBL/ONM/blob/master/sulci_step18_end_slice_right_sulci.png)
+
+9) Click Add in the ROI Manager or command + T to record the line.
+10) Continue onto the next slice by clicking once on the coronal image to disengage the line, and moving one slice to the right. Follow step 8 on each subsequent slice until you reach the slice number that corresponded to the anterior most point of the temporal pole on the axial image.
 11) Select all the lines drawn for the sulci and click Measure on the ROI Manager. Then select Analyze > Summarize and save the measurements for that hemisphere in the participant’s MPRAGE/sulci directory as l/r_Results.xls by selecting File > Save As. Close the Results window.
 12) Follow steps 17-20 again for the opposite hemisphere, being careful to only measure and summarize the lines from that hemisphere.
 13) Once you are finished drawing the sulci for both hemispheres, select all the lines in the ROI Manager, then click More > Save and save the ROI Manager data in the participant’s MPRAGE/sulci directory under 00“scanid”_RoiSet_“yourinitials”.zip
