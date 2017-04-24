@@ -32,7 +32,7 @@ then either press control + C or click File > Create Mask. You will now see a ne
 
 ![](https://github.com/PennBBL/ONM/blob/master/mask.png)
 
-3) Move through the axial image until the bulbs are visible. Click the cursor on the right-most edge of the right bulb. Note that in FSL the images are in radiological view so the half of the brain on left side of the screen is the right hemisphere, and the half of the brain to the right side of the screen is the left hemisphere. 
+3) Move through the axial image until the bulbs are visible. Click the cursor on the right-most edge of the right bulb. Note that in FSL right and left hemisphere are denoted with the R and L on the sides of the screen. S means superior, I is inferior, A is anterior and P is posterior. 
 
 ![](https://github.com/PennBBL/ONM/blob/master/bulb_step3.png)
 
@@ -72,14 +72,14 @@ Run the bulb separate script.
 
 This script will:  
 
-  * Separate the mask you drew into left hemisphere and right hemisphere masks, and create two separate masks for each participant, saved in their T2 Bulb/bulb_volume directory, called 00“scanid”_bulb_mask_left.nii.gz and 00“scanid”_bulb_mask_right.nii.gz For example:  
+  * Separate the mask you drew into left hemisphere and right hemisphere masks, and save them in the subject's T2 Bulb/bulb_volume directory, called 00“scanid”_bulb_mask_left.nii.gz and 00“scanid”_bulb_mask_right.nii.gz For example:  
 
   `/import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_left.nii.gz 
   /import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_right.nii.gz`  
 
 ![](https://github.com/PennBBL/ONM/blob/master/bulb_step7_example_output.png)
 
-  * Extract volume from each hemisphere-specific bulb mask created above, and output the volumes for each bulb to a csv for all subjects called  
+  * Extract the volume from each hemisphere-specific bulb mask created above, and output the volumes for each bulb to a csv for all subjects called  
 
   `/import/monstrum/ONM/group_results/Bulbs/T2/onm_bulb_volume.csv`  
 
