@@ -38,7 +38,8 @@ then either press control + C or click File > Create Mask. You will now see a ne
 
 4) Make sure your mask image is overlaid on ("on top of") the T2 image and select the mask image. Click the pencil icon and set the value in the Pen Value text box to 1, it will appear red when you draw.
 
-![](https://github.com/PennBBL/ONM/blob/master/mask.png)
+![](https://github.com/PennBBL/ONM/blob/master/mask.png)  
+
 ![](https://github.com/PennBBL/ONM/blob/master/bulb_step4_right_bulb.png)
 
 5) Turn off the cross-hairs if you wish by clicking the cross-hair button  
