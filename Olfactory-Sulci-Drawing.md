@@ -61,17 +61,17 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
 
 1) Open the participant’s coronal sliced MPRAGE tif file created in the previous step in ImageJ.
 2) Press Shift + Command + H and it will open the orthogonal view or select Image > Stacks > Orthogonal Views (this essentially opens all views- axial, sagittal, and axial all at once and will move through the image slices the same way in all three orientations).
-3) Move up/down through the axial image until the eyeballs are at their widest. Click the cursor at the posterior most point of the eyeballs and note the slice number on the coronal slice (this is your beginning slice, write this down somewhere, in this case it is 69). 
+3) Move up/down through the axial image (by clicking on the coronal view and using the mouse to move the yellow line up and down) until the eyeballs are at their widest on the axial image. Click the cursor (on the axial image) at the posterior most point of the eyeballs and note the slice number listed on the coronal slice (this is your beginning slice, write this down somewhere, in this case it is 69). 
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_beginning_slice_axial_view.png)
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_beginning_slice_coronal_view.png)
 
-Click the cursor at the anterior most point of the temporal horn in the same axial slice. Note the slice number on the coronal slice (this is your ending slice, also write this down, in this case it is 85).
+Click the cursor (on the axial image) at the anterior most point of the temporal horn in the same axial slice. Note the slice number listed on the coronal slice (this is your ending slice, also write this down, in this case it is 85).
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_end_slice_axial_view.png)
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step13_finding_end_slice_coronal_view.png)
 
-4) Close the orthogonal view by clicking the red close button on the sagittal and axial views.
+4) Close the orthogonal view by clicking the red "x" (close) buttons on the sagittal and axial views.
 5) Open the ROI Manager by either pressing command + T or Analyze > Tools > ROI Manager.
 
 ![](https://github.com/PennBBL/ONM/blob/master/sulci_step15.png)
@@ -82,7 +82,7 @@ Click the cursor at the anterior most point of the temporal horn in the same axi
 
 7) Begin drawing the sulci by starting at the slice you noted that corresponds to the posterior most point of the eyeballs (called "beginning slice" in step 3 part 1).
 
-8) Draw by clicking once at the desired starting point (the superior most point of the sulcus) to begin the line, clicking once at each turning point as you move down the sulcus. Double click the mouse to end the line.  
+8) Draw by clicking once at the desired starting point (the superior most point of the sulcus) to begin the line, clicking once at each turning point as you move down the sulcus. Follow the sulcal line if you can see it, or bisect the "grey" region surrounding the sulcus. End the sulcus line at the inferior most point of the sulcus, do not extend past the brain, or into the olfactory bulbs if visible. Double click the mouse to end the line.
 
 Beginning Slice Example:
 
