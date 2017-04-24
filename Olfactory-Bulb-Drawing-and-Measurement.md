@@ -30,23 +30,24 @@ IMAGE of mask
 
 3) Move through the axial image until the bulbs are visible. Click the cursor on the right-most edge of the right bulb. Note that in FSL the images are in radiological view so the half of the brain on left side of the screen is the right hemisphere, and the half of the brain to the right side of the screen is the left hemisphere. 
 
-IMAGE of blank bulbs
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step3.png)
 
 4) Make sure your mask image is overlaid on ("on top of") the T2 image and select the mask image. Click the pencil icon and set the value in the Pen Value text box to 1, it will appear red when you draw.
 
-IMAGE of pencil and pencil value  
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step4_right_bulb.png)
 
 5) Turn off the cross-hairs if you wish by clicking the cross-hair button  
 
-IMAGE of cross-hair button  
+![](https://github.com/PennBBL/ONM/blob/master/crosshair.png)
 
-6) Draw the right olfactory bulb moving from the right side of the right bulb to the left side of the right bulb in the sagittal view, using the axial and coronal views to fill in missing areas. Draw only the bulb, avoiding the olfactory tract. 
+6) Draw the right olfactory bulb moving from the right side of the right bulb to the left side of the right bulb in the sagittal view, using the axial and coronal views to fill in missing areas. Draw only the bulb, avoiding the olfactory tract. (Note in the image below there is also the left bulb drawn- this is in yellow)
 
-IMAGE of drawing
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step5_example_drawing_right_bulb.png)
 
 7) Repeat steps 3 through 6 for the left bulb, setting the pen value to 7 instead of 1, which will make your pen drawing yellow instead of red.  
 
-IMAGE of left bulb  
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step4_left_bulb.png)
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step5_example_drawing_left_bulb.png)
 
 8) Make a directory called bulb_volume in the participant’s T2 Bulb scan directory.  
 
@@ -59,7 +60,7 @@ IMAGE of left bulb
 
 # Extract volume of Olfactory Bulbs:  
 
-1) Run the bulb separate script.  
+Run the bulb separate script.  
 
   `/import/monstrum/ONM/scripts/Bulbs/T2/dilation_mask_segmentation/segmented_data/bulb_separate.sh`  
 
@@ -69,6 +70,8 @@ This script will:
 
   `/import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_left.nii.gz 
   /import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_right.nii.gz`  
+
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step7_example_output.png)
 
   * Extract volume from each hemisphere-specific bulb mask created above, and output the volumes for each bulb to a csv for all subjects called  
 
