@@ -20,13 +20,17 @@ This wiki details the steps to hand draw olfactory bulbs on structural T2 scans 
 
 1) Open the participant’s T2 image in FSL by clicking File > Open then selecting the nifti image you wish to open. (T2 path:)  
 
-   `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*t2_BULB/nifti/t2_BULB_*.nii.gz`
+   `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*t2_BULB/nifti/t2_BULB_*.nii.gz`  
 
-  **Note:** there are often two T2 nifti images in this directory, they are identical so open either one
+    **Note:** there are often two T2 nifti images in this directory, they are identical so open either one
 
-2) Create a mask by selecting the T2 image you loaded then by either pressing control + C or by clicking File > Create Mask. You will now see a new image (which is blank) loaded on top of your T2 image with the name "-mask" appended to the T2 file name. This is the image which will contain your bulb drawing.
+2) Create a mask by first selecting the T2 image you loaded 
 
-IMAGE of mask
+![](https://github.com/PennBBL/ONM/blob/master/image.png)
+
+then either press control + C or click File > Create Mask. You will now see a new image (which is blank) loaded on top of your T2 image with the name "-mask" appended to the T2 file name. This is the image which will contain your bulb drawing.
+
+![](https://github.com/PennBBL/ONM/blob/master/mask.png)
 
 3) Move through the axial image until the bulbs are visible. Click the cursor on the right-most edge of the right bulb. Note that in FSL the images are in radiological view so the half of the brain on left side of the screen is the right hemisphere, and the half of the brain to the right side of the screen is the left hemisphere. 
 
