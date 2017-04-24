@@ -59,5 +59,22 @@ IMAGE of left bulb
 
 # Extract volume of Olfactory Bulbs:  
 
+1) Run the bulb separate script.  
+
+  `/import/monstrum/ONM/scripts/Bulbs/T2/dilation_mask_segmentation/segmented_data/bulb_separate.sh`  
+
+This script will:  
+
+  * Separate the mask you drew into left hemisphere and right hemisphere masks, and create two separate masks for each participant, saved in their T2 Bulb/bulb_volume directory, called 00“scanid”_bulb_mask_left.nii.gz and 00“scanid”_bulb_mask_right.nii.gz For example:  
+
+  `/import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_left.nii.gz 
+  /import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/0010253_bulb_mask_right.nii.gz`  
+
+  * Extract volume from each hemisphere-specific bulb mask created above, and output the volumes for each bulb to a csv for all subjects called  
+
+  `/import/monstrum/ONM/group_results/Bulbs/T2/onm_bulb_volume.csv`  
+
+
+
 
 
