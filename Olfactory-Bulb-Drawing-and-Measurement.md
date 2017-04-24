@@ -14,7 +14,7 @@ This wiki details the steps to hand draw olfactory bulbs on structural T2 scans 
   * Moving cursor:  
   * Pen value:  
   * Fixing mistakes:      
-  * 
+  * More information can be found at: [https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview)
 
 # Draw the Olfactory Bulbs:
 
