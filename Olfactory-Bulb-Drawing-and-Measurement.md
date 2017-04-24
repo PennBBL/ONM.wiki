@@ -4,28 +4,27 @@ This wiki details the steps to hand draw olfactory bulbs on structural T2 scans 
 
 # Setting up FSL:
 
-* **Using on monstrum:**
+## **Using on monstrum:**
   * Run using the following command in the command line:  
   `fslview &`
 
-* **FSL Drawing User Basics:**
-  * **Re-sizing the image:**  to make the image larger or smaller, which is useful for drawing the smaller olfactory bulbs, click the plus or minus to increase or decrease the image size respectively.
+## **FSL Drawing User Basics:**
+  * **Re-sizing the image:** to make the image larger or smaller, which is useful for drawing the smaller olfactory bulbs, click the plus or minus to increase or decrease the image size respectively.
 
-![](https://github.com/PennBBL/ONM/blob/master/size.png)
+![](https://github.com/PennBBL/ONM/blob/master/size.png)  
 
-  *** Moving through slices: **  Make sure the "Crosshair tool" is selected (looks like a + it is to the right of the "Crosshair tool" button. Then you can either use your cursor to move through each slice, or click the plus or minus on the X, Y, or Z coordinate space boxes to move through slices. 
+* **Moving through slices:** Make sure the "Crosshair tool" is selected (looks like a + it is to the right of the "Crosshair tool" button. Then you can either use your cursor to move through each slice, or click the plus or minus on the X, Y, or Z coordinate space boxes to move through slices.  
+   *  The X buttons will move through slices in the view that is on the top right.  
+   *  The Y buttons will move through slices in the view that is on the top left.  
+   *  The Z buttons will move through slices in the view that is on the bottom left.  
 
-![](https://github.com/PennBBL/ONM/blob/master/coordinates.png)
+![](https://github.com/PennBBL/ONM/blob/master/coordinates.png)  
 
-  *  The X buttons will move through slices in the view that is on the top right.  
-  *  The Y buttons will move through slices in the view that is on the top left.  
-  *  The Z buttons will move through slices in the view that is on the bottom left. 
+* **Fixing mistakes:** If you make a mistake, say fill in a voxel as bulb that you don't want to, you can use the eraser tool to undo that voxel. Select the eraser tool, make sure pen value is set to 0, then redraw over that mistaken voxel with the new 0 value, it should take the color (either red or yellow depending on your hemisphere) away. 
 
-  * **Fixing mistakes: **  If you make a mistake, say fill in a voxel as bulb that you don't want to, you can use the eraser tool to undo that voxel. Select the eraser tool, make sure pen value is set to 0, then redraw over that mistaken voxel with the new 0 value, it should take the color (either red or yellow depending on your hemisphere) away. 
+![](https://github.com/PennBBL/ONM/blob/master/eraser.png)  
 
-![](https://github.com/PennBBL/ONM/blob/master/eraser.png)
-
-  * More information can be found at:  
+* More information can be found at:  
      *  [https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview)  
      *  https://www.youtube.com/watch?v=Fju5wlTAEOI  
 
