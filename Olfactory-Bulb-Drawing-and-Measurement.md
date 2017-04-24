@@ -1,0 +1,63 @@
+# **How to Draw Olfactory Bulbs**
+
+This wiki details the steps to hand draw olfactory bulbs on structural T2 scans in the application FSL for ONM. This is done to obtain volume of the olfactory bulbs, as well as to create masks to extract DWI data from the olfactory bulbs. It also subsequently describes the script that is used to split the olfactory bulb mask you drew into left and right masks, and extract the volume for each hemisphere.
+
+# Setting up FSL:
+
+* **Using on monstrum:**
+  * Run using the following command in the command line:  
+  `fslview &`
+
+* **FSL Drawing User Basics:**
+  * Re-sizing the image:  
+  * Moving through slices:    
+  * Moving cursor:  
+  * Pen value:  
+  * Fixing mistakes:      
+  * 
+
+# Draw the Olfactory Bulbs:
+
+1) Open the participant’s T2 image in FSL by clicking File > Open then selecting the nifti image you wish to open. (T2 path:)  
+
+   `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*t2_BULB/nifti/t2_BULB_*.nii.gz`
+
+  **Note:** there are often two T2 nifti images in this directory, they are identical so open either one
+
+2) Create a mask by selecting the T2 image you loaded then by either pressing control + C or by clicking File > Create Mask. You will now see a new image (which is blank) loaded on top of your T2 image with the name "-mask" appended to the T2 file name. This is the image which will contain your bulb drawing.
+
+IMAGE of mask
+
+3) Move through the axial image until the bulbs are visible. Click the cursor on the right-most edge of the right bulb. Note that in FSL the images are in radiological view so the half of the brain on left side of the screen is the right hemisphere, and the half of the brain to the right side of the screen is the left hemisphere. 
+
+IMAGE of blank bulbs
+
+4) Make sure your mask image is overlaid on ("on top of") the T2 image and select the mask image. Click the pencil icon and set the value in the Pen Value text box to 1, it will appear red when you draw.
+
+IMAGE of pencil and pencil value  
+
+5) Turn off the cross-hairs if you wish by clicking the cross-hair button  
+
+IMAGE of cross-hair button  
+
+6) Draw the right olfactory bulb moving from the right side of the right bulb to the left side of the right bulb in the sagittal view, using the axial and coronal views to fill in missing areas. Draw only the bulb, avoiding the olfactory tract. 
+
+IMAGE of drawing
+
+7) Repeat steps 3 through 6 for the left bulb, setting the pen value to 7 instead of 1, which will make your pen drawing yellow instead of red.  
+
+IMAGE of left bulb  
+
+8) Make a directory called bulb_volume in the participant’s T2 Bulb scan directory.  
+
+  `/import/monstrum/ONM/subjects/“bblid”_“scanid”/*t2_BULB/nifti/bulb_volume`  
+
+9) Save the participant’s bulb ROI drawing in the bulb_volume directory by selecting the mask and then clicking File > Save As. Name the file the same name as the T2 Bulb scan used with –mask_“yourinitials”.nii.gz appended to it. For example:  
+
+  `/import/monstrum/ONM/subjects/19526_10253/5_t2_BULB/bulb_volume/010253_t2_BULB_SEQ05-mask_MQ.nii.gz` 
+
+
+# Extract volume of Olfactory Bulbs:  
+
+
+
