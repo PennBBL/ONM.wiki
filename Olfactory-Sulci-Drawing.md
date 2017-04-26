@@ -29,6 +29,7 @@ This wiki details the steps to hand draw olfactory sulci on structural MPRAGE sc
 
    **Note:** make sure the scale settings are correct by going to Analyze > Set Scale. The settings should appear as follows. If they are not, then click "Click to remove scale" then click "OK".
 
+![](https://github.com/PennBBL/ONM/blob/master/set_scale.png)  
 
 2) Move to the middle of the axial sliced image and click Image > Adjust > Brightness/Contrast and then select Auto and Apply.
 
