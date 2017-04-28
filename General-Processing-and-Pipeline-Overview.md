@@ -35,7 +35,7 @@ This script is to be run after downloading the data from xnat to monstrum using 
        * [Bulb Wiki](https://github.com/PennBBL/ONM/wiki/Olfactory-Bulb-Drawing-and-Measurement)  
 
         `#make directories for olfactory bulb and sulci drawing outputs    `
-        `for i in `ls -d /import/monstrum/ONM/subjects/*`; do    `
+        `for i in ls -d /import/monstrum/ONM/subjects/*; do    `
               
         `mkdir $i/[t2 bulb directory]/bulb_volume    `
         `mkdir $i/[MPRAGE directory]/sulci    `
