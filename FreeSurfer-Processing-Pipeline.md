@@ -2,7 +2,7 @@
 
 Below the steps to processing FreeSurfer data for ONM are detailed. The scripts are to be run after downloading the data from xnat into monstrum. After FreeSurfer has finished running, see the subsequent "FreeSurfer Post-Processing and QA Pipeline" wiki () for next steps:  
 
-### Scripts Overview:
+# Scripts Overview:
 
 * wrapper script: /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh   
   * calls: /import/monstrum/ONM/scripts/structural/freesurfer/freesurfer_grid_submission.sh
@@ -13,16 +13,16 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
 
 # Output:
 
- * FreeSurfer data for each subject (mri, stats, surf, label)
-  * /import/monstrum/ONM/group_results/freesurfer/working_subjects/[bblid_scanid]
- * Log files (.o and .e)
-  * /import/monstrum/ONM/scripts/structural/freesurfer/logs
+ * FreeSurfer data for each subject (mri, stats, surf, label)  
+     * /import/monstrum/ONM/group_results/freesurfer/working_subjects/[bblid_scanid]
+ * Log files (.o and .e)  
+     * /import/monstrum/ONM/scripts/structural/freesurfer/logs
 
 ***
 
 # FreeSurfer Processing:
 
-###Set necessary variables and check for existing FreeSurfer data
+### Set necessary variables and check for existing FreeSurfer data
 
 **Script:** /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh  
 
@@ -32,22 +32,22 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
   * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)  
      `slist=$(ls -d /import/monstrum/ONM/subjects/*_*)` 
   * MPRAGE nifti (infile)
-  * Full path to log files
+  * Full path to log files  
      `logs="/import/monstrum/ONM/scripts/structural/freesurfer/logs"`
 
 **Steps:**  
 
 1)  loops through each subject, and creates variables for the subject id (subjid), MPRAGE example dicom (infile), and the subject/timepoint specific directory (surfpath)  
 
-    for i in $slist; do  
-          #print the subject id to the screen  
-          echo $i    
-          #get bblid_scanid    
-          subjid=`basename $i`  
-          #create a variable for their MPRAGE dicom file (just one example dicom needed)   
-          infile=`ls -d $i/*MPRAGE*ipat2_moco3/dicoms/*_I000000.dcm`   
-          #get the working subjects folder for that subject  
-          surfpath=`ls -d /import/monstrum/ONM/subjects/"$subjid"/*MPRAGE*ipat2*moco3/freesurfer`    
+        for i in $slist; do  
+              #print the subject id to the screen  
+              echo $i    
+              #get bblid_scanid    
+              subjid=basename $i  
+              #create a variable for their MPRAGE dicom file (just one example dicom needed)   
+              infile=ls -d $i/*MPRAGE*ipat2_moco3/dicoms/*_I000000.dcm   
+              #get the working subjects folder for that subject  
+              surfpath=ls -d /import/monstrum/ONM/subjects/"$subjid"/*MPRAGE*ipat2*moco3/freesurfer      
   
 2)  checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement  
 `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
@@ -67,7 +67,8 @@ and moves on to the next subject.
 ***
 
 
-###Run FreeSurfer version 5.3
+### Run FreeSurfer version 5.3  
+
 **Script:** /import/monstrum/ONM/scripts/structural/freesurfer/freesurfer_grid_submission.sh  
 
 **Requires:**  
@@ -81,13 +82,13 @@ and moves on to the next subject.
 
 1) creates variables from the arguments passed to the script.  
 
-    export FREESURFER_HOME="/import/monstrum/Applications/freesurfer"       
-    export PERL5LIB="/import/monstrum/Applications/freesurfer/mni/lib/perl5/5.8.5"  
-    export SUBJECTS_DIR=$2    
-    mprage=$1  
-    subjid=$3  
+        export FREESURFER_HOME="/import/monstrum/Applications/freesurfer"         
+        export PERL5LIB="/import/monstrum/Applications/freesurfer/mni/lib/perl5/5.8.5"    
+        export SUBJECTS_DIR=$2      
+        mprage=$1    
+        subjid=$3    
 
-2) runs recon-all -i (initial set up) to create each subject's unique FS directory structure (surfpath from previous script: /import/monstrum/ONM/subjects/"$subjid"/*MPRAGE*ipat2*moco3/freesurfer)  
+2) runs recon-all -i (initial set up) to create each subject's unique FS directory structure (surfpath from previous script: /import/monstrum/ONM/subjects/"$subjid"/[MPRAGE Directory]/freesurfer)  
 
 `recon-all -i $mprage -subjid $subjid `  
 
