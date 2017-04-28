@@ -1,59 +1,296 @@
 # **Scripts Overview:**
 
-* wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
-  * calls: /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh 
+* Processing:   
+  * wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
+     * calls: /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh 
+* Post-Processing:  
+  * /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
+  * wrapper script: /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
+     * calls: /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh  
 
-Runs DTI processing for each ONM subject. The code is broken down into three main sections:
+The aforementioned scripts do the following:
  * Copy the DTI data into processing specific directories  
  * Calculate QA metrics on DTI data  
  * Run the ONM_DTI_process.sh script which processes the DTI data ultimately producing eddy corrected, distortion corrected, motion regressed FA data 
+ * Extract the QA metrics for each subject and output to an aggregated csv  
+ * Copy the processed DTI data into bedpostx specific processing directories  
+ * Run the bedpostx_run.sh script which runs FSL bedpostx on each subject's processed DTI data
 
 # Output:
 
+ * QA files with quality assurance metrics (tsnr, gmean, drift, outmax, outmean, outcount, meanABSrms, meanRELrms, maxABSrms, maxRELrms)    
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/qa/[scanid].qa  
  * Distortion and non-distortion corrected, motion regressed and non-motion regressed FA and MD data  
     * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/dtifit/[dico_corrected/non_dico_corrected]/[motion_regressors/no_motion_regressors]/  
- * QA files with quality assurance metrics (tsnr, gmean, drift, outmax, outmean, outcount, meanABSrms, meanRELrms, maxABSrms, maxRELrms)    
-    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/qa/[scanid].qa
+ * DTI bedpostx processed data  
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bedpostx.bedpostX/
  * Log files (.o and .e) for each subject  
     * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/[scanid]_logfile_process_[date].log
 
 ***
 
-# FreeSurfer Processing:
+# DTI Processing: Part One
 
-###Set necessary variables and check for existing FreeSurfer data
+### Set necessary variables, create DTI processing specific directories, run DTI QA and ultimately submit the DTI processing script
 
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh  
+**Script:** /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh
 
 **Requires:**  
-  * FreeSurfer output directory (SUBJECTS_DIR)  
-    `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"`
-  * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)  
-     `slist=$(ls -d /data/joy/BBL/studies/pnc/rawData/*/*x*)` 
-  * MPRAGE nifti (infile)
-  * Full path to log files
-     `logs="/data/joy/BBL/projects/pncReproc2015/freesurfer/logs"`
+  * List of subjects (subjects) (in the form of the audit csv created by /import/monstrum/ONM/scripts/download/download_v2.0.sh)  
+    `subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9`
+  * List of excluded subjects  
+     `/import/monstrum/ONM/scripts/download/onm_excludes.csv` 
+  * Full path to DTI data  
+     `dtidir=ls -d $i/*DTI* | cut -d "/" -f 7`
 
 **Steps:**  
 
-1)  loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)  
+1)  loops through each subject in the audit csv file, and set all necessary variables. 
 
-2)  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this  
+`    #List of subjects to be analyzed, this is created by the download script  
+    subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9       
 
-3)  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
+    #List of subjects to be populated for grid submission  
+    joblist=/import/monstrum/ONM/scripts/DTI/onm_joblist.txt        
 
-   (Steps 1-3)  
- 
-    for i in $slist; do  
-          #get bblid, datexscanid, and MPRAGE nifti  
-          bblid=`echo $i | cut -d "/" -f 8`  
-          subjid=`echo $i | cut -d "/" -f 9`  
-          echo $subjid  
-          infile=`ls -d $i/mprage*/*_t1.nii.gz`  
-          #get the working subjects folder for that subject  
-          surfpath=`ls -d /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid`  
-          SUBJECTS_DIR="/data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid"  
+    #List of subjects missing base DTI file    
+    no_merge_dti=/import/monstrum/ONM/scripts/DTI/onm_dti_missing.csv      
   
-4)  checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement  
-`*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
-and moves on to the next subject.  
+    #Remove all previous versions of joblist and missing       
+    rm -f $joblist  
+    rm -f $no_dti  
+    rm -f $process_fail        
+
+    #for each subject in the xnat audit list  
+    for l in $subjects; do   
+    #create variables for the subject id and scanid (taking off 0's if necessary), for the date, for the full subject bblid_scanid id, for the path to the subjects data in ONM subjects, the path to the subject's DTI directory, and to where a logfile should be output  
+	subid=`echo $l |cut -d ',' -f2`
+	subid1stchar=`echo $subid | cut -c 1`
+	[ $subid1stchar == "0" ] && subid=`echo $subid | cut -c 2-6`
+	scanid=`echo $l |cut -d ',' -f1`
+	scanid2ndchar=`echo $scanid | cut -c 2`
+	[ $scanid2ndchar == "0" ] && scanid=`echo $scanid | cut -c 3-`
+	[ $scanid2ndchar != "0" ] && scanid=`echo $scanid | cut -c 2-`
+	date=`date +%Y-%m-%d`	
+	s=`echo "$subid"_"$scanid"`
+	i=/import/monstrum/ONM/subjects/$s
+	dtidir=`ls -d $i/*DTI* | cut -d "/" -f 7`
+	logfile=$i/$dtidir/bbl/$scanid"_logfile_pipeline_"$date".log"
+
+	#print to the screen which subject is being processed	
+	echo "........................... Processing subject "$s
+
+
+2)  checks if subject's scanid is listed in the exclusion checklist and if it is, then that subject is skipped  
+`grep -q $scanid /import/monstrum/ONM/scripts/download/onm_excludes.csv && continue `
+
+3)  if the DTI specific directory structure doesn't exist, then create it   
+
+   `         #Check if 'bbl' folder exists (dtifit is the last folder populated), if not make one and all parent directories   `  
+        `if [ ! -e $i/$dtidir/bbl/dtifit/dico_corrected/motion_regressors ]; then  `  
+        `echo "making bbl directory"  `  
+        `mkdir $i/$dtidir/bbl  `  
+        `mkdir $i/$dtidir/bbl/raw_dti  `  
+        `mkdir $i/$dtidir/bbl/qa  `  
+        `mkdir $i/$dtidir/bbl/eddy_results  `  
+        `mkdir $i/$dtidir/bbl/eddy_results/dico_corrected  `   
+        `mkdir $i/$dtidir/bbl/dtifit  `  
+        `mkdir $i/$dtidir/bbl/dtifit/dico_corrected  `  
+        `mkdir $i/$dtidir/bbl/dtifit/non_dico_corrected  `  
+        `mkdir $i/$dtidir/bbl/dtifit/non_dico_corrected/no_motion_regressors  `  
+        `mkdir $i/$dtidir/bbl/dtifit/non_dico_corrected/motion_regressors  `  
+        `mkdir $i/$dtidir/bbl/dtifit/dico_corrected/no_motion_regressors  `  
+        `mkdir $i/$dtidir/bbl/dtifit/dico_corrected/motion_regressors  `  
+          `else `  
+          `echo "BBL DTI folder structure complete"  `  
+          `fi  `  
+
+4)  copy the DTI data into the appropriate DTI processing specific directory   
+
+    **NOTE:** for many downloads from ONM there are TWO DTI niftis, bvec files, and bval files. This will cause the script to fail. You must go into the DTI directory and delete one of the sets before running this script. The sets are identical so either is fine.  
+
+    `cp $i/$dtidir/nifti/*.bvec $i/$dtidir/bbl/raw_dti`  
+    `cp $i/$dtidir/nifti/*.bval $i/$dtidir/bbl/raw_dti`  
+    `cp $i/$dtidir/nifti/*.nii.gz $i/$dtidir/bbl/raw_dti`    
+
+5) create variables for the new raw DTI nifti, the qa output, check if the qa script has been run, and if not run the QA script. Then move to the next subject  
+
+`#create a variable for the raw DTI nifti in the new location`
+`dti_nii_gz_out=`ls $i/$dtidir/bbl/raw_dti/*DTI*.nii.gz``
+
+`#create a variable for the final QA output file`
+`qa_file=`ls $i/$dtidir/bbl/qa/"$scanid".qa``
+
+	`#If QA has already been run, then skip the next two steps`
+	`if [ "X$qa_file" == "X" ] ; then `
+		`#Run QA on DTI file (if the DTI nifti exists)`
+		`if [ -e "$dti_nii_gz_out" ] ; then		`
+		`echo "running QA"`
+		`logrun /import/speedy/scripts/melliott/qa_dti_v1.sh $i/$dtidir/bbl/raw_dti/*DTI*.nii.gz $i/$dtidir/bbl/raw_dti/*.bval /$i/$dtidir/bbl/raw_dti/*.bvec $i/$dtidir/bbl/qa/"$scanid".qa`
+		`echo "QA complete"`
+		`else`
+		`echo "no DTI, skipping"`
+		`fi`
+
+		`#Create list of subjects to run DTI processing steps`
+		`if [ -e "$dti_nii_gz_out" ]; then `
+		`echo $s >> $joblist`
+		`else`
+		`echo $s >> $no_dti `
+		`fi`
+	`elif [ ! "X$qa_file" == "X" ] ; then`
+	`echo "QA complete"`
+	`fi #if [ "X$qa_file" == "X" ] ; then `  
+     `done #for l in $subjects; do`  
+
+6) create a variable which gets the number of subjects to process, and submit the script to process DTI  
+
+    `#create a variable with the number of subjects to be processed and print this to the screen`  
+    `ntasks=$(cat $joblist | wc -l)`  
+    `echo "number of jobs in array is $ntasks"`  
+
+    `#submit the ONM_DTI_process.sh script to the grid with the joblist of ONM subjects to have DTI data processed`  
+    `qsub -V -q all.q -S /bin/bash -o ~/onm_dti_logs -e ~/onm_dti_logs -t 1-${ntasks} /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh $joblist`  
+
+# DTI Processing: Part Two  
+
+### Set necessary variables, make DTI coverage mask, register   
+
+**Script:** /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh  
+
+**Requires:**  
+  * The ONM_DTI_pipeline.sh script to be run which passes the subject list to be processed  
+    `/import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh`  
+
+**Steps:**  
+
+1)  loops through each subject in the passed subject list, and set all necessary variables. 
+
+`    #create a variable for the subject list given by the wrapper script  
+subjlist=$1    
+
+    #create variables for subj, scanid, the path to the ONM subject directory, DTI directory and raw nifti image, and various files needed for processing      
+    subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  
+    scanid=`echo $subj |cut -d '_' -f2`;  
+    path=/import/monstrum/ONM/subjects/  
+    dtidir=`ls -d $path$subj/*DTI* | cut -d "/" -f 7`  
+    dti_image=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.nii.gz`  
+
+    #these text files are created by DRR for ONM DTI and do not change between ONM subjects  
+    acqparams=/import/monstrum/ONM/scripts/DTI/acqparams.txt  
+    indexfile=/import/monstrum/ONM/scripts/DTI/index.txt  
+
+    #these are the subject specific bvec and bval files  
+    bvecs=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bvec`  
+    bvals=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bval`  
+
+    #this is the error output file, a variable with the date, and the log file output for each subject  
+    process_fail=/import/monstrum/ONM/scripts/DTI/dti_process_fail.csv    
+    date=`date +%Y-%m-%d  
+    logfile=$path$subj/$dtidir/bbl/$scanid"_logfile_process_"$date".log"  
+
+    #print to the screen the subject id you are processing  
+    echo "....................Processing subject "$subj  
+
+2)  Make DTI coverage mask and register a b=0 image to the standard DTI FA map  
+
+`    #Make DTI coverage mask for each subject by backtransforming FSL's FMRIB58 DTI mask to native space    `  
+    `#Register single b=0 dwi image to FMRIB58 DTI FA map   	 	 `  
+       `if [ -e $path$subj/$dtidir/bbl/qa/*DTI*b0mean.nii ] ; then   `  
+       `echo "move b=0 image to standard space"  `  
+       `logrun flirt -dof 6 -in $path$subj/$dtidir/bbl/qa/*DTI*b0mean.nii -ref /import/monstrum/Applications/fsl5/data/standard/FMRIB58_FA_1mm.nii.gz -out $path$subj/$dtidir/bbl/raw_dti/$scanid"_dwi_n_standard_space.nii.gz" -omat $path$subj/$dtidir/bbl/raw_dti/$scanid"_dwi_n_standard_space.mat"   `  
+       `echo "dwi to std space done"  `  
+       `else  `  
+       `echo "ERROR: no mean b=0 image"  `  
+       `error_msg1="ERROR: no b=0 image"  `  
+       `fi       	  	`  
+
+3) Invert transform  
+
+`       #Invert transform`  
+		`if [ -e $path$subj/$dtidir/bbl/raw_dti/$scanid"_dwi_n_standard_space.mat" ] ; then`  
+		`logrun convert_xfm -omat $path$subj/$dtidir/bbl/raw_dti/$scanid"_std_n_dwi_space.mat" -inverse $path$subj/$dtidir/bbl/raw_dti/$scanid"_dwi_n_standard_space.mat"`  
+		`else`  
+		`echo "ERROR: dwi to standard not run"`  
+		`error_msg2="ERROR: dwi to standard not run"`  
+		`fi`  
+
+4) Transform the standard FA to single subject space  
+
+`#Transform FMRIB58 FA to single subject space`  
+		`if [ -e $path$subj/$dtidir/bbl/raw_dti/$scanid"_std_n_dwi_space.mat" ] ; then`  
+		`logrun flirt -in /import/speedy/eons/progs/DTI/FMRIB58_mask.nii.gz -ref $path$subj/$dtidir/bbl/qa/*DTI*b0mean.nii -interp nearestneighbour -applyxfm -init $path$subj/$dtidir/bbl/raw_dti/$scanid"_std_n_dwi_space.mat" -out $path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz`  
+		`else`  
+		`echo "ERROR: inverse transformation matrix does not exist"`  
+		`error_msg3="ERROR: inverse transformation matrix does not exist"`  
+		`fi`  
+
+5) Run FSL eddy for motion correction and eddy current correction (this is done before distortion correction as per FSL's Mark Jenkinson   
+
+		`if [ -e $dti_image ] ; then`  
+		`logrun eddy --imain=$dti_image --mask="$path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz" --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out="$path$subj/$dtidir/bbl/eddy_results/"$scanid"_eddy"`  
+		`else`  
+		`echo "ERROR: merged DTI image does not exist"`  
+		`error_msg4="ERROR: merged DTI image does not exist"`  
+		`fi`  
+
+6) Extract motion parameters from eddy corrected data  
+
+		`if [ -e $path$subj/$dtidir/bbl/eddy_results/"$scanid"_eddy.eddy_parameters ] ; then `  
+		`echo "eddy was run....time to extract 6 motion parameters"`  
+		`logrun cat $path$subj/$dtidir/bbl/eddy_results/"$scanid"_eddy.eddy_parameters | sed "s/  / /g" | cut  -d " " -f 1-6 > $path$subj/$dtidir/bbl/eddy_results/$scanid.6param.eddy_parameters`  
+		`else `  
+		`echo "ERROR: EDDY motion parameters do not exist"`  
+		`error_msg5="ERROR: EDDY motion parameters do not exist"`  
+		`fi`  
+
+7) rotate the bvec files after motion correction  
+
+		`if [ -e $path$subj/$dtidir/bbl/eddy_results/"$scanid"_eddy.eddy_parameters ] ; then`  
+		`logrun /import/speedy/scripts/bin/ME_rotate_bvecs.sh $bvecs $path$subj/$dtidir/bbl/raw_dti/$scanid".dti_rotated.bvec" $path$subj/$dtidir/bbl/eddy_results/"$scanid"_eddy.eddy_parameters`  
+		`else `  
+		`echo "ERROR: EDDY motion parameters do not exist"`  
+		`error_msg5="ERROR: EDDY motion parameters do not exist"`  
+		`fi`  
+
+8) apply distortion correction using the b0 field map  
+
+`		if [ -e $path$subj/B0_map_new/mag1_t1bet.nii.gz ] && [ -e $path$subj/B0_map_new/rpsmap_t1bet.nii.gz ] && [ -e $path$subj/B0_map_new/t1bet2b0_mask.nii.gz ] ; then`  
+		`cd $path$subj/$dtidir/bbl/eddy_results/dico_corrected`  
+		`echo "running distortion correction"`  
+		`logrun dico_correct_v2.sh -n -k -f $path$subj/B0_map_new/mag1_t1bet.nii.gz -e $path$subj/$dtidir/dicoms/*00.dcm $path$subj/$dtidir/bbl/eddy_results/dico_corrected/$scanid".dico." $path$subj/B0_map_new/rpsmap_t1bet.nii.gz $path$subj/B0_map_new/t1bet2b0_mask.nii.gz $path$subj/$dtidir/bbl/eddy_results/$scanid"_eddy.nii.gz"`  
+		`cd $path`  
+		`else `  
+		`echo "ERROR: Distortion Correction could not be run. Check B0_map_new folder"`  
+		`error_msg6="ERROR: Distortion Correction could not be run. Check B0_map_new folder"`  
+		`fi`  
+
+9) Estimate tensors with and without motion regressors for distortion corrected (rotated b-vectors), then estimate the tensor with and without confound regressors and with rotated b-vectors file  
+
+`		if [ -e $path$subj/$dtidir/bbl/eddy_results/dico_corrected/$scanid.dico_dico.nii ] ; then`  
+	`#Estimate tensor without confound regressors and with rotated b-vectors file`  
+		`echo "moving on to next, using rotated bvecs, no CNI"`  
+		`logrun dtifit -k $path$subj/$dtidir/bbl/eddy_results/dico_corrected/$scanid.dico_dico.nii -o $path$subj/$dtidir/bbl/dtifit/dico_corrected/no_motion_regressors/dti_eddy_no_CNI_rotated_bvecs -m $path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz -r $path$subj/$dtidir/bbl/raw_dti/$scanid".dti_rotated.bvec" -b $bvals`  
+	`#Estimate tensor with confound regressors and with rotated b-vectors file`  
+		`echo "moving on to next, using 6 parameter motion as confound regressors and rotating bvecs"`  
+		`logrun dtifit -k $path$subj/$dtidir/bbl/eddy_results/dico_corrected/$scanid.dico_dico.nii -o $path$subj/$dtidir/bbl/dtifit/dico_corrected/motion_regressors/dti_eddy_with_CNI_rotated_bvecs -m $path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz -r $path$subj/$dtidir/bbl/raw_dti/$scanid".dti_rotated.bvec" -b $bvals --cni=$path$subj/$dtidir/bbl/eddy_results/$scanid.6param.eddy_parameters`
+		`echo "running dtifit in standard FSL pipeline"`  
+		`else`  
+		`echo "ERROR: DTIFIT fail- dico corrected"`  
+		`error_msg7="ERROR: DTIFIT fail- dico corrected"`  
+		`echo $subj $error_msg1 $error_msg2 $error_msg3 $error_msg4 $error_msg5 $error_msg6 $error_msg7 >> $process_fail`  
+		`fi`  
+
+10) Estimate tensors with and without motion regressors for non-distortion corrected rotated bvecs  
+
+`		if [ -e $path$subj/$dtidir/bbl/eddy_results/$scanid"_eddy.nii.gz" ] ; then`  
+		`logrun dtifit -k $path$subj/$dtidir/bbl/eddy_results/$scanid"_eddy.nii.gz" -o $path$subj/$dtidir/bbl/dtifit/non_dico_corrected/no_motion_regressors/dti_eddy_no_CNI_rotated_bvecs -m $path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz -r $path$subj/$dtidir/bbl/raw_dti/$scanid".dti_rotated.bvec" -b $bvals`  
+		`#motion regressor`  
+		`echo "moving on to next, using 6 parameter motion as confound regressors"`  
+		`logrun dtifit -k $path$subj/$dtidir/bbl/eddy_results/$scanid"_eddy.nii.gz" -o $path$subj/$dtidir/bbl/dtifit/non_dico_corrected/motion_regressors/dti_eddy_with_CNI_rotated_bvecs -m $path$subj/$dtidir/bbl/raw_dti/dtistd_2_$scanid.mask.nii.gz -r $path$subj/$dtidir/bbl/raw_dti/$scanid".dti_rotated.bvec" -b $bvals --cni=$path$subj/$dtidir/bbl/eddy_results/$scanid.6param.eddy_parameters`  
+		`echo "running dtifit in standard FSL pipeline"`  
+		`else`  
+		`echo "ERROR: DTIFIT fail- non-dico corrected"`  
+		`error_msg8="ERROR: DTIFIT fail- non-dico corrected"`  
+		`echo $subj $error_msg1 $error_msg2 $error_msg3 $error_msg4 $error_msg5 $error_msg6 $error_msg7 $error_msg8 >> $process_fail`  
+		`fi`  
