@@ -10,10 +10,10 @@ Runs DTI processing for each ONM subject. The code is broken down into three mai
 
 # Output:
 
- * Distortion and non-distortion corrected, motion regressed and non-motion regressed FA and MD data
-  * /import/monstrum/ONM/subjects/[bblid_scanid]/*DTI*/bbl/dtifit/[dico_corrected/non_dico_corrected]/[motion_regressors/no_motion_regressors]/
- * Log files (.o and .e) for each subject
-  * /import/monstrum/ONM/subjects/[bblid_scanid]/*DTI*/bbl/[scanid]_logfile_process_[date].log
+ * Distortion and non-distortion corrected, motion regressed and non-motion regressed FA and MD data  
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/*DTI*/bbl/dtifit/[dico_corrected/non_dico_corrected]/[motion_regressors/no_motion_regressors]/
+ * Log files (.o and .e) for each subject  
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/*DTI*/bbl/[scanid]_logfile_process_[date].log
 
 ***
 
