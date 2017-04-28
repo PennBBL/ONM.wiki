@@ -55,8 +55,8 @@ The aforementioned scripts do the following:
 
 1)  loops through each subject in the audit csv file, and set all necessary variables. 
 
-`    #List of subjects to be analyzed, this is created by the download script  
-    subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9       
+    #List of subjects to be analyzed, this is created by the download script   
+    subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9        
 
     #List of subjects to be populated for grid submission  
     joblist=/import/monstrum/ONM/scripts/DTI/onm_joblist.txt        
