@@ -106,6 +106,10 @@ The result of this script is that there is no longer processed Freesurfer data i
 
 ***
 
+
+
+***
+
 # QA Pipeline:
 
 **Wrapper Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
