@@ -57,6 +57,8 @@ This script is to be run after doing the following steps:
       * /import/monstrum/ONM/group_results/freesurfer/working_subjects    
   * DTI processing finished running   
 
+**Note:** this script doesn't run any post-processing for DWI as there are many intermediary steps. Please see the [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline) for next steps for DWI processing.  
+
 **Steps:**  
 
 1) First it will run the script to extract DTI QA metrics, then submit and run bedpostx, and submit TBSS  
