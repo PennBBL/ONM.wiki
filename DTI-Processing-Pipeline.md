@@ -176,31 +176,31 @@ The aforementioned scripts do the following:
 
 1)  loops through each subject in the passed subject list, and set all necessary variables. 
 
-    `    #create a variable for the subject list given by the wrapper script    
-subjlist=$1      
+    `#create a variable for the subject list given by the wrapper script    `  
+`subjlist=$1      `    
 
-    #create variables for subj, scanid, the path to the ONM subject directory, DTI directory and raw nifti image, and various files needed for processing      
-    subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  
-    scanid=`echo $subj |cut -d '_' -f2`;  
-    path=/import/monstrum/ONM/subjects/  
-    dtidir=`ls -d $path$subj/*DTI* | cut -d "/" -f 7`  
-    dti_image=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.nii.gz`  
-
-    #these text files are created by DRR for ONM DTI and do not change between ONM subjects  
-    acqparams=/import/monstrum/ONM/scripts/DTI/acqparams.txt  
-    indexfile=/import/monstrum/ONM/scripts/DTI/index.txt  
-
-    #these are the subject specific bvec and bval files  
-    bvecs=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bvec`  
-    bvals=`ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bval`  
-
-    #this is the error output file, a variable with the date, and the log file output for each subject  
-    process_fail=/import/monstrum/ONM/scripts/DTI/dti_process_fail.csv    
-    date=`date +%Y-%m-%d  
-    logfile=$path$subj/$dtidir/bbl/$scanid"_logfile_process_"$date".log"  
-
-    #print to the screen the subject id you are processing  
-    echo "....................Processing subject "$subj  
+    `#create variables for subj, scanid, the path to the ONM subject directory, DTI directory and raw nifti image, and various files needed for processing      `  
+    `subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  `  
+    `scanid=echo $subj |cut -d '_' -f2;  `  
+    `path=/import/monstrum/ONM/subjects/  `  
+    `dtidir=ls -d $path$subj/*DTI* | cut -d "/" -f 7  `  
+    `dti_image=ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.nii.gz  `  
+                                                                                
+    `#these text files are created by DRR for ONM DTI and do not change between ONM subjects  `  
+    `acqparams=/import/monstrum/ONM/scripts/DTI/acqparams.txt  `  
+    `indexfile=/import/monstrum/ONM/scripts/DTI/index.txt  `  
+                                        
+    `#these are the subject specific bvec and bval files  `  
+    `bvecs=ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bvec  `  
+    `bvals=ls $path$subj/$dtidir/bbl/raw_dti/*DTI*.bval  `  
+                                                                                
+    `#this is the error output file, a variable with the date, and the log file output for each subject  `  
+    `process_fail=/import/monstrum/ONM/scripts/DTI/dti_process_fail.csv    `  
+    `date=`date +%Y-%m-%d  `  
+    `logfile=$path$subj/$dtidir/bbl/$scanid"_logfile_process_"$date".log"  `  
+                                                            
+    `#print to the screen the subject id you are processing  `  
+    `echo "....................Processing subject "$subj  `  
 
 2)  Make DTI coverage mask and register a b=0 image to the standard DTI FA map  
 
