@@ -1,6 +1,6 @@
 # **Overview**
 
-Below the steps to processing FreeSurfer data for ONM are detailed. The scripts are to be run after downloading the data from xnat into monstrum. After FreeSurfer has finished running, see the subsequent "FreeSurfer Post-Processing and QA Pipeline" wiki () for next steps:  
+Below the steps to processing FreeSurfer data for ONM are detailed. The scripts are to be run after downloading the data from xnat into monstrum. After FreeSurfer has finished running, see the subsequent "FreeSurfer Post-Processing and QA Pipeline" wiki ([FS QA Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Post-Processing-and-QA-Pipeline)) for next steps  
 
 # Scripts Overview:
 
