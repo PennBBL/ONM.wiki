@@ -61,9 +61,12 @@ This script is to be run after doing the following steps:
 
 **Steps:**  
 
-1) First it will run FreeSurfer processing  
+1) First it will run the script to extract DTI QA metrics, then submit and run bedpostx, and submit TBSS  
    * detailed in [FreeSurfer Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Processing-Pipeline)  
-   * script: /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh  
+   * script: 
+      * /import/monstrum/ONM/scripts/DTI/get_qa_results.sh    
+      * /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
+      * /import/monstrum/ONM/scripts/DTI/tbss_run.sh  
 
 2) 
 
