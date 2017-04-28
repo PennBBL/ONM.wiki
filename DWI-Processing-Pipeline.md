@@ -191,8 +191,99 @@ The aforementioned scripts do the following:
             fi                
             done    
   
+***
+
+# Draw CSF Mask  
 
 
 
+
+***  
+
+# Threshold the DWI data by CSF:  
+
+**Script:** /import/monstrum/ONM/scripts/DWI/csf_mask.sh  
+  
+**Requires:**  
+  * Path to ONM subjects  
+      `/import/monstrum/ONM/subjects/* `   
+  * The CSF mask drawn and saved as   
+      ``  
+ 
+
+**Steps:**  
+
+1) loop through subjects and set necessary variables      
+
+        #create a variable for the CSF threshold file  
+        file=/import/monstrum/ONM/scripts/DWI/CSF_Thresh.txt  
+          
+        #for each subject in the ONM subjects directory...  
+        for i in `ls -d /import/monstrum/ONM/subjects/*`; do  
+          
+          #get variables for the subject id and scanid  
+          subjid=`echo $i | cut -d "/" -f 6`  
+          scanid=`echo $subjid | cut -d "_" -f 2`  
+          
+          #move into the subject's dwi_ADC_map nifti directory  
+          cd $i/*dwi_ADC_[Am][Da][Cp]/nifti  
+
+2) Check that the final output image doesn't exist and that the hand drawn mask of CSF does exist  
+
+            #if the final csf rescaled masked image created in this script doesn't exist,  
+            if [ ! -e "00"$scanid"_csf_rescaled_masked.nii.gz" ]; then  
+          
+                #and the CSF mask you drew previously does exist...  
+                if [ -e "00"$scanid"_CSF_mask.nii.gz" ]; then  
+          
+                #print to the screen the scanid that is being processed  
+                echo "processing" $scanid  
+
+3) Mask the rescaled image by the CSF mask you created  
+
+`fslmaths "00"$scanid"_brain_rescaled_masked.nii.gz" -mas "00"$scanid"_CSF_mask.nii.gz" "00"$scanid"_CSF"`  
+
+4) Create variables for the mean, standard deviation, and standard deviation squared of the CSF, as well as the threshold (mean - sd) and output these into the CSF Threshold text file  
+
+                mean=`fslstats "00"$scanid"_CSF" -M`   
+                sd=`fslstats "00"$scanid"_CSF" -S`  
+                sd2=`echo "$sd * 2" | bc`  
+                thresh=`echo "$mean - $sd" | bc`  
+                  
+                #output these data into the CSF_Thresh.txt file you specified above   
+                echo $subjid "Mean" $mean "2*SD" $sd2 "Thresh" $thresh >> $file  
+
+5) Threshold the brain rescaled image by the CSF rescaled mask  
+
+`fslmaths "00"$scanid"_brain_rescaled_masked.nii.gz" -uthr $thresh "00"$scanid"_csf_rescaled_masked.nii.gz"`  
+
+6) Otherwise output an error message  
+
+                else  
+                echo "No CSF Mask"  
+                echo $subjid "No CSF Mask" >> $file  
+                fi  
+                fi  
+                done  
+
+
+ ***  
+
+# Register the ADC data:    
+
+**Script:** /import/monstrum/ONM/scripts/DWI/adc_registration.sh  
+  
+**Requires:**  
+  * Path to ONM subjects  
+      `/import/monstrum/ONM/subjects/*_* `   
+  * The subject's specific MPRAGE nifti directory path     
+      ``  
+ 
+
+**Steps:**  
+
+1) loop through subjects and set necessary variables      
+
+        #create a variable for the CSF threshold file  
 
 
