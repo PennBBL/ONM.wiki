@@ -31,8 +31,8 @@ This script is to be run after downloading the data from xnat to monstrum using 
 
 5) Lastly, it creates output directories for the hand-drawn Olfactory Bulbs and Sulci  
     * detailed in    
-       * [sulci] (https://github.com/PennBBL/ONM/wiki/Olfactory-Sulci-Drawing)    
-       * [bulb](https://github.com/PennBBL/ONM/wiki/Olfactory-Bulb-Drawing-and-Measurement)  
+       * [Sulci Wiki](https://github.com/PennBBL/ONM/wiki/Olfactory-Sulci-Drawing)    
+       * [Bulb Wiki](https://github.com/PennBBL/ONM/wiki/Olfactory-Bulb-Drawing-and-Measurement)  
 
     #make directories for olfactory bulb and sulci drawing outputs  
     for i in `ls -d /import/monstrum/ONM/subjects/*`; do  
@@ -58,8 +58,11 @@ This script is to be run after doing the following steps:
 
 **Steps:**  
 
-1) First it will run FreeSurfer processing as detailed in [FreeSurfer Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Processing-Pipeline)  
+1) First it will run FreeSurfer processing  
+   * detailed in [FreeSurfer Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Processing-Pipeline)  
    * script: /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh  
+
+2) 
 
 
 
