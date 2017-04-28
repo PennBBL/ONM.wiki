@@ -176,8 +176,8 @@ The aforementioned scripts do the following:
 
 1)  loops through each subject in the passed subject list, and set all necessary variables. 
 
-`    #create a variable for the subject list given by the wrapper script  
-subjlist=$1    
+    `    #create a variable for the subject list given by the wrapper script    
+subjlist=$1      
 
     #create variables for subj, scanid, the path to the ONM subject directory, DTI directory and raw nifti image, and various files needed for processing      
     subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  
