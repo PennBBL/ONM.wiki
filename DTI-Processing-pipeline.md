@@ -1,6 +1,6 @@
 # **Overview:**
 
-Below is detailed the steps to processing DTI data for ONM. The scripts are to be run after downloading the data from xnat into monstrum. After running the steps in this wiki several further post-processing scripts could be run once bedpostx is finished. The following scripts are not detailed in this wiki, please contact DRR for more information:    
+Below the steps to processing DTI data through bedpostx for ONM are detailed. The scripts are to be run after downloading the data from xnat into monstrum. After running the steps in this wiki several further post-processing scripts could be run once bedpostx is finished. The following scripts are not detailed in this wiki, please contact DRR for more information:    
 
   * probtrackx: /import/monstrum/ONM/scripts/DTI/probtrackx_run_all_seeds.sh  
   * TBSS: /import/monstrum/ONM/scripts/DTI/tbss_run.sh (which calls tbss_step2_run.sh)  
