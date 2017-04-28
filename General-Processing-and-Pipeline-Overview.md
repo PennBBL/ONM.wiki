@@ -56,19 +56,39 @@ This script is to be run after doing the following steps:
   * FreeSurfer has finished running and there is output in  
       * /import/monstrum/ONM/group_results/freesurfer/working_subjects    
   * DTI processing finished running   
-  * DWI mask has been chosen and the mask_list.txt has been filled out  
-      * see [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline)  
 
 **Steps:**  
 
 1) First it will run the script to extract DTI QA metrics, then submit and run bedpostx, and submit TBSS  
-   * detailed in [FreeSurfer Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Processing-Pipeline)  
+   * detailed in [DTI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DTI-Processing-pipeline)   
    * script: 
       * /import/monstrum/ONM/scripts/DTI/get_qa_results.sh    
       * /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
       * /import/monstrum/ONM/scripts/DTI/tbss_run.sh  
 
-2) 
+2) Next it will run FreeSurfer post-processing  
+    * detailed in [FreeSurfer Post-Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Post-Processing-and-QA-Pipeline)  
+    * scripts: 
+      * /import/monstrum/ONM/scripts/structural/freesurfer/symlink_setup.sh      
+      * /import/monstrum/ONM/scripts/structural/freesurfer/extract_sulc_depth.sh    
+      * /import/monstrum/ONM/scripts/structural/freesurfer/extract_cortial_thickness_sulc_label.sh   
+      * /import/monstrum/ONM/scripts/structural/freesurfer/extract_stats_entorhinal.sh  
+      * /import/monstrum/ONM/scripts/structural/freesurfer/imscribe_rois_prep_7T.sh  
+      * /import/monstrum/ONM/scripts/structural/freesurfer/extract_stats.sh  
+
+3) Lastly, the script will remove the old FreeSurfer QA subject list and repopulate it with the full ONM subject list, then run the FreeSurfer QA script  
+    * detailed in [FreeSurfer Post-Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Post-Processing-and-QA-Pipeline)  
+    * scripts: 
+      * /import/monstrum/ONM/scripts/structural/freesurfer/qa/QA.sh  
+
+      ` echo ".................Running QA"  `  
+       `rm -rf /import/monstrum/ONM/redcap/subject_variables/bblid_scanid.csv  `  
+       `for i in ls -d /import/monstrum/ONM/subjects/*; do   `  
+       `subid=echo $i | cut -d "/" -f 6  `  
+       `echo $subid >> /import/monstrum/ONM/redcap/subject_variables/bblid_scanid.csv  `  
+       `done  `  
+
+ 
 
 
 
