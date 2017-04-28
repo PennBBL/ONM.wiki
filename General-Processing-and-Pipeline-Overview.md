@@ -1,13 +1,37 @@
 # **Overview**
 
-Below are the steps to process all imaging data for ONM. These scripts are to be run after downloading the data from xnat to monstrum using the download script (/import/monstrum/ONM/scripts/download/download_v2.0.sh). This wiki gives a very general overview of the imaging processing and doesn't go into detail about each script. Please see the linked wikis in each section for more detail on the specific scripts being run.  
+Below are the steps to process all imaging data for ONM. This wiki gives a very general overview of the imaging processing and doesn't go into detail about each script. Please see the linked wikis in each section for more detail on the specific scripts being run.  
 
-# Scripts Overview:  
+# /import/monstrum/ONM/scripts/pipelines/1_new_subject_processing.sh  
 
-* /import/monstrum/ONM/scripts/pipelines/1_new_subject_processing.sh  
-    which calls:  
-    * /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh  
-    * /import/monstrum/ONM/scripts/B0/calculate_B0_onm.sh  
-    * /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
-    * /import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh  
+This script is to be run after downloading the data from xnat to monstrum using the download script (/import/monstrum/ONM/scripts/download/download_v2.0.sh). It runs part one of the imaging processing steps for ONM. 
+
+It will run:  
+
+1) First it will run FreeSurfer processing as detailed in [FreeSurfer Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/FreeSurfer-Processing-Pipeline)  
+   * script: /import/monstrum/ONM/scripts/structural/freesurfer/surf2grid.sh  
+
+2) Next it will process the B0 magnitude and phase images  
+   * script: /import/monstrum/ONM/scripts/B0/calculate_B0_onm.sh  
+
+3) Then it will run the DTI processing as detailed in [DTI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DTI-Processing-pipeline)  
+   * script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh    
+
+4) It then runs the first step in the DWI processing pipeline (detailed in [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline)) which will create the iterative four masks for the DWI image.  
+    * script: /import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh   
+
+5) Lastly, it creates output directories for the hand-drawn Olfactory Bulbs and Sulci detailed in the [sulci] (https://github.com/PennBBL/ONM/wiki/Olfactory-Sulci-Drawing) and [bulb](https://github.com/PennBBL/ONM/wiki/Olfactory-Bulb-Drawing-and-Measurement) wikis. 
+
+    #make directories for olfactory bulb and sulci drawing outputs  
+    for i in `ls -d /import/monstrum/ONM/subjects/*`; do  
+       
+    mkdir $i/*t2_BULB*/bulb_volume  
+    mkdir $i/*MPRAGE*moco3/sulci  
+          
+    done  
+
+
+
+
+
 
