@@ -11,7 +11,9 @@ Runs DTI processing for each ONM subject. The code is broken down into three mai
 # Output:
 
  * Distortion and non-distortion corrected, motion regressed and non-motion regressed FA and MD data  
-    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/dtifit/[dico_corrected/non_dico_corrected]/[motion_regressors/no_motion_regressors]/
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/dtifit/[dico_corrected/non_dico_corrected]/[motion_regressors/no_motion_regressors]/  
+ * QA files with quality assurance metrics (tsnr, gmean, drift, outmax, outmean, outcount, meanABSrms, meanRELrms, maxABSrms, maxRELrms)    
+    * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/qa/[scanid].qa
  * Log files (.o and .e) for each subject  
     * /import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]/bbl/[scanid]_logfile_process_[date].log
 
