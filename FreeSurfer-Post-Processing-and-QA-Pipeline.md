@@ -20,6 +20,90 @@ Run /import/monstrum/ONM/scripts/pipelines/4_freesurfer_processing_pipeline.sh t
 
 Moves the processed FreeSurfer data to the necessary directories, converts and extracts ROI data, and runs the quality assurance pipeline for FreeSurfer 5.3 and outputs several csv's with subject specific QA data. 
 
+
+***
+
+# Create appropriate directory structure:  
+
+**Script:** /import/monstrum/ONM/scripts/structural/freesurfer/symlink_setup.sh   
+
+The result of this script is that there is no longer processed Freesurfer data in the /import/monstrum/ONM/group_results/freesurfer/working_subjects directory and it is instead in both the /import/monstrum/ONM/group_results/freesurfer/subjects directory and in each subject's MPRAGE directory under a sub-folder called freesurfer.  
+
+**Requires:**  
+ * path to the final output for ONM processed FreeSurfer data (symlinkdir)  
+    * symlinkdir=/import/monstrum/ONM/group_results/freesurfer/subjects  
+ * path to current output for processed FreeSurfer data (workingdir)    
+    * workingdir=/import/monstrum/ONM/group_results/freesurfer/working_subjects    
+
+**Steps:**  
+
+1) Sets necessary variables    
+
+        #get the output directory for the processed freesurfer data  
+        symlinkdir=/import/monstrum/ONM/group_results/freesurfer/subjects  
+        
+        #get the current directory where the freesurfer data lives for newly processed subjects  
+        workingdir=/import/monstrum/ONM/group_results/freesurfer/working_subjects  
+
+2) Loops through each subject and creates subject specific variables for their subject id, current FreeSurfer processed data path, and MPRAGE directory.  
+
+        #for each newly processed subject in the working subjects directory  
+        for i in `ls -d $workingdir/*_*`;do  
+              
+	    #print the subject id to the screen
+	    echo $i  
+                
+	    #create variables for the subject id, the path in the working directory, and their mprage directory
+	    subid=`echo $i | cut -d "/" -f 8`  
+	    workdir=$(ls -d "$i" 2>/dev/null)
+	    mprage=$(ls -d /import/monstrum/ONM/subjects/"$subid"/*MPRAGE_TI1110_ipat2_moco3 2>/dev/null | grep -v "um0" | tail -n 1)  
+	    
+	    #print the path to their mprage directory to the screen          
+	    echo $mprage  
+
+3) Checks that their freesurfer processed data doesn't already exist in their MPRAGE directory, and if it doesn't then it moves their working directory freesurfer processed data into their MPRAGE directory in a sub-directory called freesurfer  
+
+	    #if their data is in working directory and they have an mprage directory  
+	    if [ ! -z $workdir ] && [ ! -z $mprage ]; then  
+                         
+		    #and they don't have a mprage freesurfer directory then  
+		    if [ ! -e "$mprage"/freesurfer ]; then  
+	                    
+			    #move their working subjects freesurfer data to an mprage freesurfer directory  
+			    mv $workdir "$mprage"/freesurfer  
+		    else  
+			    echo "freesurfer directory "$mprage"/freesurfer exists"  
+		    fi  
+	    else  
+		echo "no mprage and/or no freesurfer working directory for" $subid
+	    fi  
+
+4) Sets variables for the path to the output for ONM Freesurfer processed data which will be symlinked to the MPRAGE freesurfer directory that was created in the previous step. Then it moves on to the next subject.  
+
+	    #get a variable for the subject's mprage freesurfer directory  
+	    direc=$(ls -d "$mprage"/freesurfer 2>/dev/null)  
+                  
+	    #print the path for this directory to the screen and where the data will be symlinked  
+	    echo $direc  
+	    echo $symlinkdir/$subid	  
+                  
+	    #if the subject's mprage freesurfer directory has data and their symlink group results subjects directory does not then  
+	    if [ ! -z $direc ] && [ ! -e $symlinkdir/$subid ]; then  
+                              
+		    #print the path to the screen where the data will be symlinked  
+		    echo $direc $symlinkdir/$subid  
+                          
+		    #symlink the mprage freesurfer directory and the group results freesurfer subjects directory  
+		    ln -s $direc $symlinkdir/$subid 
+	    else     
+		    echo "no freesurfer folder for $subid"  
+	    fi  
+        done  
+
+
+	
+
+
 ***
 
 # QA Pipeline:
@@ -121,6 +205,7 @@ All output from the QA pipeline:
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt
 
 ### Create subcortical volume segmentation csv - aseg stats  
+
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
 
 **Steps:**  
@@ -708,3 +793,4 @@ All output from the QA pipeline:
 
 **Notes:**  
  * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)
+
