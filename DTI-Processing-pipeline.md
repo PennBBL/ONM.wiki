@@ -431,9 +431,9 @@ subjlist=$1
 
 1)  loop through each subject passed by the wrapper script and set necessary variables   
 
-    #this is the subject list given by the wrapper script  
-    subjlist=$1  
-    subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  
+        #this is the subject list given by the wrapper script    
+        subjlist=$1    
+        subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid   testing  
 
 2) Run bedpostx (for more information see: [FSL bedpostx wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#BEDPOSTX)  
 
