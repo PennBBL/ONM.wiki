@@ -1,11 +1,11 @@
 # **Scripts Overview:**
 
 * Processing:   
-  * 1. wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
+  * wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh 
 * Post-Processing:  
-  * 2. /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
-  * wrapper script: 3. /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
+  * /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
+  * wrapper script: /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh  
 
 The aforementioned scripts do the following:
@@ -152,6 +152,8 @@ The aforementioned scripts do the following:
     `#submit the ONM_DTI_process.sh script to the grid with the joblist of ONM subjects to have DTI data processed`  
     `qsub -V -q all.q -S /bin/bash -o ~/onm_dti_logs -e ~/onm_dti_logs -t 1-${ntasks} /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh $joblist`  
 
+***
+
 # DTI Processing: Part Two  
 
 ### Set necessary variables, make DTI coverage mask, register   
@@ -295,6 +297,8 @@ subjlist=$1
 		`echo $subj $error_msg1 $error_msg2 $error_msg3 $error_msg4 $error_msg5 $error_msg6 $error_msg7 $error_msg8 >> $process_fail`  
 		`fi`  
 
+***
+
 # DTI Post Processing: QA Extraction
 
 ### Set necessary variables, extract DTI qa metrics for each subject and output to an aggregated csv
@@ -350,3 +354,88 @@ subjlist=$1
 	    #move back into the subject's directory (out of their DTI/bbl/qa directory)  
 	    cd $i;  
           done  
+
+***
+
+
+# DTI Post Processing: Bedpostx Part One
+
+### Set necessary variables, copy data to standardized naming, submit bedpostx script 
+
+**Script:** /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh    
+
+**Requires:**  
+  * Full path to ONM subject's DTI directories (i)   
+    `/import/monstrum/ONM/subjects/[bblid_scanid]/[DTI directory]`  
+  * Output path to last bedpostx output to be created (bedpost_file)    
+     `$i/bedpostx.bedpostX/mean_S0samples.nii.gz`   
+
+**Steps:**  
+
+1)  loop through each subject in ONM with DTI data and set necessary variables  
+
+        #for each ONM subject with DTI data    
+        for i in ls -d /import/monstrum/ONM/subjects/*/*DTI*64*; do    
+          #create variables for the subject id and the final output of bedpostx    
+          subid=echo $i | cut -d "/" -f 6   
+          bedpost_file=ls -d $i/bedpostx.bedpostX/mean_S0samples.nii.gz   
+
+2) check if the final bedpostx output exists, and if it doesn't then run the rest of the script  
+
+        if [ "X$bedpost_file" == "X" ]; then     
+	    #print to the screen which subject is being processed  
+	    echo "........................... Processing subject "$subid  
+
+3) check if the bedpostx folder exists, and if it doesn't make it and copy the necessary files into that directory naming them as bedpostx requires. **NOTE:** for many downloads from ONM there are TWO DTI niftis, bvec files, and bval files. This will cause the script to fail. You must go into the DTI directory and delete one of the sets before running this script. The sets are identical so either is fine.    
+
+		     if [ ! -e $i/bedpostx ]; then  
+		     echo "making directory"  
+		     mkdir $i/bedpostx  
+		    # copy dti.nii.gz and associated bvecs and bvals files to working bedpostx directory    
+		    cp $i/nifti/*.bvec $i/bedpostx/bvecs  
+		    cp $i/nifti/*.bval $i/bedpostx/bvals  
+		    cp $i/nifti/*DTI*.nii.gz $i/bedpostx/data.nii.gz  
+		    cp $i/bbl/raw_dti/dtistd_2_*.mask.nii.gz $i/bedpostx/nodif_brain_mask.nii.gz  
+
+		    #if the bedpostx directory exists then print to the screen  
+		    else  
+		    echo "Bedpostx folder structure complete"  
+		    fi  
+
+4) append the subject id to a joblist, get the number of subjects in the joblist and run the bedpostx script 
+
+        echo $subid >> $joblist    
+        fi    
+        done    
+           
+        #get the number of subjects that will be run for bedpostx    
+        ntasks=$(cat $joblist | wc -l)    
+        #submit the bedpostx_run.sh script to the grid with the joblist of subjects to be run    
+        qsub -V -q all.q -S /bin/bash -o ~/onm_bedpostx_logs -e ~/onm_bedpostx_logs -t 1-${ntasks} /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh $joblist    
+
+
+***
+
+
+# DTI Post Processing: Bedpostx Part Two
+
+### Set necessary variables passed by bedpostx_submit.sh and run FSL bedpostx
+
+**Script:** /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh    
+
+**Requires:**  
+  * Bedpostx submit wrapper script to be run  
+    `/import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh`  
+
+**Steps:**  
+
+1)  loop through each subject passed by the wrapper script and set necessary variables   
+
+    #this is the subject list given by the wrapper script  
+    subjlist=$1  
+    subj=$(cat $subjlist|sed -n "${SGE_TASK_ID}p")  #only use for array jobs, comment out for non-grid testing  
+
+2) Run bedpostx (for more information see: [FSL bedpostx wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#BEDPOSTX)  
+
+`bedpostx /import/monstrum/ONM/subjects/$subj/[DTI directory]/bedpostx/`
+
