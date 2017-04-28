@@ -55,38 +55,38 @@ The aforementioned scripts do the following:
 
 1)  loops through each subject in the audit csv file, and set all necessary variables. 
 
-    #List of subjects to be analyzed, this is created by the download script   
-    subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9        
-
-    #List of subjects to be populated for grid submission  
-    joblist=/import/monstrum/ONM/scripts/DTI/onm_joblist.txt        
-
-    #List of subjects missing base DTI file    
-    no_merge_dti=/import/monstrum/ONM/scripts/DTI/onm_dti_missing.csv      
-  
-    #Remove all previous versions of joblist and missing       
-    rm -f $joblist  
-    rm -f $no_dti  
-    rm -f $process_fail        
-
-    #for each subject in the xnat audit list  
-    for l in $subjects; do   
-    #create variables for the subject id and scanid (taking off 0's if necessary), for the date, for the full subject bblid_scanid id, for the path to the subjects data in ONM subjects, the path to the subject's DTI directory, and to where a logfile should be output  
-	subid=`echo $l |cut -d ',' -f2`
-	subid1stchar=`echo $subid | cut -c 1`
-	[ $subid1stchar == "0" ] && subid=`echo $subid | cut -c 2-6`
-	scanid=`echo $l |cut -d ',' -f1`
-	scanid2ndchar=`echo $scanid | cut -c 2`
-	[ $scanid2ndchar == "0" ] && scanid=`echo $scanid | cut -c 3-`
-	[ $scanid2ndchar != "0" ] && scanid=`echo $scanid | cut -c 2-`
-	date=`date +%Y-%m-%d`	
-	s=`echo "$subid"_"$scanid"`
-	i=/import/monstrum/ONM/subjects/$s
-	dtidir=`ls -d $i/*DTI* | cut -d "/" -f 7`
-	logfile=$i/$dtidir/bbl/$scanid"_logfile_pipeline_"$date".log"
-
-	#print to the screen which subject is being processed	
-	echo "........................... Processing subject "$s
+    `#List of subjects to be analyzed, this is created by the download script   `  
+    `subjects=cat /import/monstrum/ONM/scripts/download/*_audit_*.csv | sed -n 2,'$'p | cut -d ',' -f1,9`    
+                       
+    `#List of subjects to be populated for grid submission  `  
+    `joblist=/import/monstrum/ONM/scripts/DTI/onm_joblist.txt        `  
+                    
+    `#List of subjects missing base DTI file    `  
+    `no_merge_dti=/import/monstrum/ONM/scripts/DTI/onm_dti_missing.csv      `  
+                                          
+    `#Remove all previous versions of joblist and missing       `  
+    `rm -f $joblist  `  
+    `rm -f $no_dti  `  
+    `rm -f $process_fail        `  
+                                        
+    `#for each subject in the xnat audit list  `  
+    `for l in $subjects; do   `  
+    `#create variables for the subject id and scanid (taking off 0's if necessary), for the date, for the full subject bblid_scanid id, for the path to the subjects data in ONM subjects, the path to the subject's DTI directory, and to where a logfile should be output  `  
+	`subid=echo $l |cut -d ',' -f2`  
+	`subid1stchar=echo $subid | cut -c 1`  
+	`[ $subid1stchar == "0" ] && subid=echo $subid | cut -c 2-6`  
+	`scanid=echo $l |cut -d ',' -f1`  
+	`scanid2ndchar=echo $scanid | cut -c 2`  
+	`[ $scanid2ndchar == "0" ] && scanid=echo $scanid | cut -c 3-`  
+	`[ $scanid2ndchar != "0" ] && scanid=echo $scanid | cut -c 2-`  
+	`date=date +%Y-%m-%d	`  
+	`s=echo "$subid"_"$scanid"`  
+	`i=/import/monstrum/ONM/subjects/$s`   
+	`dtidir=ls -d $i/*DTI* | cut -d "/" -f 7`  
+	`logfile=$i/$dtidir/bbl/$scanid"_logfile_pipeline_"$date".log"`  
+                                                            
+	`#print to the screen which subject is being processed	`  
+	`echo "........................... Processing subject "$s`  
 
 
 2)  checks if subject's scanid is listed in the exclusion checklist and if it is, then that subject is skipped  
