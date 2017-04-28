@@ -51,10 +51,13 @@ This script is to be run after downloading the data from xnat to monstrum using 
 **Script:** /import/monstrum/ONM/scripts/pipelines/2_new_subject_processing.sh  
 
 This script is to be run after doing the following steps:  
-  * Running the first subject processing pipeline (/import/monstrum/ONM/scripts/pipelines/1_new_subject_processing.sh)  
-  * FreeSurfer has finished running (and there is output in /import/monstrum/ONM/group_results/freesurfer/working_subjects)  
-  * DTI processing finished running 
-  * DWI mask has been chosen and the mask_list.txt has been filled out (see [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline))
+  * Running the first subject processing pipeline  
+      * /import/monstrum/ONM/scripts/pipelines/1_new_subject_processing.sh  
+  * FreeSurfer has finished running and there is output in  
+      * /import/monstrum/ONM/group_results/freesurfer/working_subjects    
+  * DTI processing finished running   
+  * DWI mask has been chosen and the mask_list.txt has been filled out  
+      * see [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline)  
 
 **Steps:**  
 
