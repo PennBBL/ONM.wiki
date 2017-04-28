@@ -1,11 +1,11 @@
 # **Scripts Overview:**
 
 * Processing:   
-  * 1) wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
+  * 1. wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh 
 * Post-Processing:  
-  * 2) /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
-  * wrapper script: 3) /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
+  * 2. /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
+  * wrapper script: 3. /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh  
 
 The aforementioned scripts do the following:
