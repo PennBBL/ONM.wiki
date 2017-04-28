@@ -1,11 +1,11 @@
 # **Scripts Overview:**
 
 * Processing:   
-  * wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
+  * 1) wrapper script: /import/monstrum/ONM/scripts/DTI/ONM_DTI_pipeline.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/ONM_DTI_process.sh 
 * Post-Processing:  
-  * /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
-  * wrapper script: /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
+  * 2) /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
+  * wrapper script: 3) /import/monstrum/ONM/scripts/DTI/bedpostx_submit.sh  
      * calls: /import/monstrum/ONM/scripts/DTI/bedpostx_run.sh  
 
 The aforementioned scripts do the following:
@@ -294,3 +294,33 @@ subjlist=$1
 		`error_msg8="ERROR: DTIFIT fail- non-dico corrected"`  
 		`echo $subj $error_msg1 $error_msg2 $error_msg3 $error_msg4 $error_msg5 $error_msg6 $error_msg7 $error_msg8 >> $process_fail`  
 		`fi`  
+
+# DTI Post Processing: QA Extraction
+
+### Set necessary variables, extract DTI qa metrics for each subject and output to an aggregated csv
+
+**Script:** /import/monstrum/ONM/scripts/DTI/get_qa_results.sh  
+
+**Requires:**  
+  * Full path to ONM subjects (i)   
+    `/import/monstrum/ONM/subjects/*`  
+  * Output file (out)    
+     `out='/import/monstrum/ONM/group_results/DTI/ONM_qa_results.txt'`   
+
+**Steps:**  
+
+1)  loop through each subject in the subject directory and set necessary variables  
+
+`#this is the csv file that will contain the qa output for all subjects`  
+`out='/import/monstrum/ONM/group_results/DTI/ONM_qa_results.txt'`  
+`#for each subject in ONM subjects directory`  
+`for i in /import/monstrum/ONM/subjects/*;`  
+	`do `  
+		`#create variables for bblid and scanid		`  
+		`bblid=`echo $i|cut -d "/" -f 6 |cut -d "_" -f1`; `  
+		`scanid=`echo $i|cut -d "/" -f 6 |cut -d "_" -f2`;  `  
+
+2)  checks if subject's qa data already exists in the output file and if it does, skip them    
+`grep -q "$bblid $scanid" $out && echo $bblid $scanid "has already been processed" && continue `  
+
+3) 
