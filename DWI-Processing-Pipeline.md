@@ -151,56 +151,45 @@ done
     `echo ..........$scanid $mask............`  
           
     `#go into the DWI folder `  
-    `cd $dir`  
-          
+    `cd $dir`            
     `#get the original dwi nifti file as well as the rescaled file`  
     `original=ls $dir/*dwi_[Am][Da][Cp]*.nii.gz`  
-    `rescaled=ls $dir/*ADC*rescaled*.nii.gz`  
-          
+    `rescaled=ls $dir/*ADC*rescaled*.nii.gz`            
     `#get what the masked file should be called (final output to this script)`  
     `masked=ls 00"$scanid"_brain_0.3_masked.nii.gz`  
     `masked2=ls 00"$scanid"_brain_rescaled_masked.nii.gz`  
         
 2) Check if the final output from this script exists and if it doesn't then  
 
-    #if the masked file doesn't already exist, then...  
-    if [ "X$masked" == "X" ]; then  
+    `#if the masked file doesn't already exist, then... `   
+    `if [ "X$masked" == "X" ]; then `   
 
 3) Mask the brain extracted image by the chosen mask  
 
     `#mask the bet image by the mask you chose`  
-    `fslmaths $original -mas $mask 00"$scanid"_brain_0.3_masked.nii.gz`  
-      
+    `fslmaths $original -mas $mask 00"$scanid"_brain_0.3_masked.nii.gz`       
     `#print to the screen when the masking is done`   
-    `echo ........."masking done".........`  
-      
+    `echo ........."masking done".........`        
     `#otherwise, if the mask output file already exists, then print to the screen that it already exists`  
-    `else`  
-      
-    `echo ........"masked file exists"......`  
-      
+    `else`       
+    `echo ........"masked file exists"......`        
     `fi`  
 
 4) Check if the ADC rescaled image has been masked  
 
-    #if the adc rescaled masked file doesn't exist, then...  
-    if [ "X$masked2" == "X" ]; then   
+      `#if the adc rescaled masked file doesn't exist, then...  `  
+      `if [ "X$masked2" == "X" ]; then   `  
 
 5) Mask that image if it hasn't been masked before  
 
     `#mask that image by the mask you chose`  
-    `fslmaths $rescaled -mas $mask 00"$scanid"_brain_rescaled_masked.nii.gz`  
-          
+    `fslmaths $rescaled -mas $mask 00"$scanid"_brain_rescaled_masked.nii.gz`            
     `#print to the screen when the masking is done`  
-    `echo ........."masking done".........`  
-          
+    `echo ........."masking done".........`            
     `#otherwise, if the rescaled mask output already exists, then print to the screen that it already exists`  
-    `else`  
-          
-    `echo ........"masked file exists"......`  
-          
-    `fi`  
-          
+    `else`           
+    `echo ........"masked file exists"......`           
+    `fi`            
     `done`  
   
 
