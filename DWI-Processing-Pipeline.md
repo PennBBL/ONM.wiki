@@ -24,7 +24,7 @@ The aforementioned scripts do the following:
 **Requires:**  
   * Path to ONM subjects  
   * Path to ADC data    
-    * **NOTE:** for many downloads from ONM there are TWO DWI niftis, bvec files, and bval files. This will cause the script to fail. You must go into the DWI directory and delete one of the sets before running this script. The sets are identical so either is fine.  
+    * **NOTE:** for many downloads from ONM there are TWO DWI nifti files. This will cause the script to fail. You must go into the DWI directory and delete one of the images before running this script. The images are identical so either is fine.  
 
 
 **Steps:**  
