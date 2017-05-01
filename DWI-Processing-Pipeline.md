@@ -339,13 +339,78 @@ For example:
   * Path to ONM subjects  
       `/import/monstrum/ONM/subjects/*_* `   
   * The subject's specific MPRAGE nifti directory path     
-      ``  
+      `/import/monstrum/ONM/subjects/[bblid_scanid]/*MPRAGE*moco3/nifti`  
  
-
 **Steps:**  
 
 1) loop through subjects and set necessary variables      
 
-        #create a variable for the CSF threshold file  
+        for i in ls -d /import/monstrum/ONM/subjects/*_*`; do  
+                
+        #create variables for the subject id, dwi directory, bulb directory (where the bulb volume masks are), scanid, final ADC image, and the MPRAGE directory and nifti files  
+        subject=echo $i | cut -d "/" -f 6  
+        dwi_dir=ls -d $i/*dwi*ADC_[Am][Da][Cp]/nifti  
+        scanid=echo $subject | cut -d "_" -f 2  
+        adc_2_diffusion=`ls -d $dwi_dir/$subject"_ADC_2_FMRIB58_FA.nii.gz"  
+        bulb_dir=ls -d $i/*t2*BULB*2  
+        mprage_dir=ls -d $i/*MPRAGE*moco3/nifti  
+
+Note: you will have to toggle this next chunk of code to set the MPRAGE nifti file, if you know what the MPRAGE nifti for the subjects to be processed is called then you can run the script once with that MPRAGE line included, otherwise you will have to comment one out and toggle them and run the script twice  
+
+`#mprage_nifti=ls -d $mprage_dir/*MPRAGE_TI1110_ipat2_moco3.nii.gz`  
+`mprage_nifti=ls -d $mprage_dir/*MPRAGE_TI1110_ipat2_moco3_SEQ*[!_to_std_sub].nii.gz`  
+
+2) Check if the ADC to standard space image doesn't exist, which is the final output to the registration portion of the script, then  
+
+`if [ "X$adc_2_diffusion" == "X" ]; then`  
+
+3) register the subject's MPRAGE to MNI standard space  
+
+`flirt -in $i/*MPRAGE*/bet/*_BET_*.nii.gz -ref  /import/monstrum/Applications/fsl5/data/standard/MNI152_T1_1mm_brain.nii.gz -omat $dwi_dir/$subject"_MPRAGE_2_MNI.mat" -out $dwi_dir/$subject"_MPRAGE_2_MNI.nii.gz"`  
+
+4) register the ADC image to the subject's MPRAGE  
+
+`flirt -in $dwi_dir/*brain_rescaled_masked.nii.gz -ref $i/*MPRAGE*/bet/*_BET_*.nii.gz -omat $dwi_dir/$subject"_ADC_2_MPRAGE.mat" -out $dwi_dir/$subject"_ADC_2_MPRAGE.nii.gz"`  
+
+5) register the ADC MPRAGE space image created above, and register it to MNI standard space  
+
+`flirt -in $dwi_dir/$subject"_ADC_2_MPRAGE.nii.gz" -ref /import/monstrum/Applications/fsl5/data/standard/MNI152_T1_1mm_brain.nii.gz -applyxfm -init $dwi_dir/$subject"_MPRAGE_2_MNI.mat" -out $dwi_dir/$subject"_ADC_2_MNI.nii.gz"`  
+
+6) register the ADC image to FMRIB58 standard space  
+
+`flirt -in $dwi_dir/*brain_rescaled_masked.nii.gz -ref /import/monstrum/Applications/fsl5/data/standard/FMRIB58_FA_1mm.nii.gz -omat $dwi_dir/$subject"_ADC_2_FMRIB58_FA.mat" -out $dwi_dir/$subject"_ADC_2_FMRIB58_FA.nii.gz"`  
+
+7) convert these images to .nii rather than .nii.gz  
+
+`/import/monstrum/Applications/fsl_4.1.6_64bit/bin/fslchfiletype NIFTI $dwi_dir/$subject"_ADC_2_MNI.nii.gz" $dwi_dir/$subject"_ADC_2_MNI_converted"`  
+`/import/monstrum/Applications/fsl_4.1.6_64bit/bin/fslchfiletype NIFTI $dwi_dir/$subject"_ADC_2_FMRIB58_FA.nii.gz" $dwi_dir/$subject"_ADC_2_FMRIB58_FA_converted"`  
+
+8) if the ADC to standard space image had already existed, which is the final output to the registration portion of the script, then skip the subject and move to the next one  
+
+`else`  
+`echo $subject "ADC 2 FMRIB58 FA exists"`  
+`fi`  
+
+9) Next, register the subject's bulb image to the subject's MPRAGE  
+
+`flirt -in $bulb_dir/nifti/*t2BULB.nii.gz -ref $mprage_nifti -omat $dwi_dir/"$scanid"_bulb2MPRAGE.mat -usesqform -out $dwi_dir/"$scanid"_bulb2MPRAGE.nii.gz`  
+
+10) register the subject's bulb mask image that was hand drawn previously to the subject's MPRAGE  
+
+`flirt -in $bulb_dir/bulb_volume/*t2*BULB*-mask_MQ.nii.gz -ref $mprage_nifti -applyxfm -init $dwi_dir/"$scanid"_bulb2MPRAGE.mat -datatype float -out $dwi_dir/"$scanid"_bulbmask2MPRAGE.nii.gz`  
+
+11) binarize the bulb mask that was registered to the MPRAGE, and mask the ADC MPRAGE space image by that bulb mask so that only the bulb remains for ADC data  
+
+`fslmaths $dwi_dir/"$scanid"_bulbmask2MPRAGE.nii.gz -bin $dwi_dir/"$scanid"_bulbmask2MPRAGE_bin.nii.gz`  
+`fslmaths $dwi_dir/"$subject"_ADC_2_MPRAGE.nii.gz -mas $dwi_dir/"$scanid"_bulbmask2MPRAGE_bin.nii.gz $dwi_dir/"$scanid"_ADC_masked_by_bulb.nii.gz`  
+
+12) extract volumetric measures from that ADC bulb and output the data to an aggregate file  
+
+`stats=fslstats $dwi_dir/"$scanid"_ADC_masked_by_bulb.nii.gz -V -M -S`  
+`echo $subject,$stats >> /import/monstrum/ONM/group_results/DWI/bulb_to_mprage_adc_stats.txt`  
+`done`  
+
+
+
 
 
