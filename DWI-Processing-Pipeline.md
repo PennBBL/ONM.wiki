@@ -223,7 +223,7 @@ For example:
 # Draw CSF Mask  
 
 **Requires:**  
-  * The script run to create the masks to be run  
+  * The script run to create the masks    
       `/import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh`  
 
 **Steps:**  
