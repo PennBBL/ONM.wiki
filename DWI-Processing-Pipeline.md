@@ -116,6 +116,30 @@ The aforementioned scripts do the following:
 
 # Choose the appropriate DWI mask  
 
+**Requires:**  
+  * The script run to create the masks to be run  
+      `/import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh`  
+
+
+**Steps:**  
+
+1) Move into the subject's DWI directory and open the subject's ADC rescaled image (*_ADC_rescaled.nii.gz) using fslview and overlay the four masks created. For example:    
+
+`cd /import/monstrum/ONM/subjects/116360_9425/8_dwi_ADC_map/nifti`  
+`fslview 009425_ADC_rescaled.nii.gz mask*.nii.gz &`  
+
+2) Make each mask a different color. Note: that mask4 is the most liberal (will brain extract the image the least) and mask1 is the most conservative (will brain extract the image the most).  
+
+![](https://github.com/PennBBL/ONM/blob/master/dwi_mask_images.png)
+
+3) Turn each mask on and off (by double clicking the mask so the eye symbol is showing or not) and choose which mask is the best for this particular subject. The best mask will be the one that gets rid of non-brain matter (i.e. skull, etc.) but does not get rid of the olfactory bulbs. 
+
+4) Once you have chosen the best mask, record the subject ID and mask list number in the mask list and save it 
+
+`gedit /import/monstrum/ONM/scripts/DWI/mask_list.txt`  
+`132641	10452	3`  
+`119791	10473	2`  
+`81659	10500	2`    
 
 
 
