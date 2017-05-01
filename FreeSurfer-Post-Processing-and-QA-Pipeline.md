@@ -263,7 +263,7 @@ The result of this script is that there is no longer processed Freesurfer data i
 
 ***
 
-# Prepare the necessary ROIs (and all freesurfer ROIs) for 7T registration using freesurfer output  
+# Prepare the necessary ROIs for 7T registration using freesurfer output  
 
 **Script:** /import/monstrum/ONM/scripts/structural/freesurfer/imscribe_rois_prep_7T.sh     
 
