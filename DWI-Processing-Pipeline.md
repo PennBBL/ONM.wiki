@@ -269,8 +269,8 @@ For example:
 **Requires:**  
   * Path to ONM subjects  
       `/import/monstrum/ONM/subjects/* `   
-  * The CSF mask drawn and saved as   
-      ``  
+  * The CSF mask for each subject drawn and saved in their DWI directory as   
+      `"00[scanid]_CSF_mask.nii.gz"`  
  
 
 **Steps:**  
