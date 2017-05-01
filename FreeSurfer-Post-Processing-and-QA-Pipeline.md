@@ -114,7 +114,6 @@ The result of this script is that there is no longer processed Freesurfer data i
  * path to the ONM subjects (SUBJECTS_DIR)  
     * export SUBJECTS_DIR="/import/monstrum/ONM/subjects"  
  * path to each subject's MPRAGE freesurfer directory (surfdir)  
-    * surfdir=ls -d "$i"/*_MPRAGE*moco3/freesurfer  
  * path to the output for this script which is the rois_turetsky directory in each subject's MPRAGE freesurfer directory  
     * roidir=ls -d "$surfdir"/rois_turetsky  
 
