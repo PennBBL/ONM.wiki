@@ -565,9 +565,9 @@ All output from the QA pipeline:
 
 4) Loops through subjects and pulls bblid and scanid from slist    
 
-     for i in $(cat $slist); do  
-         bblid=$(echo $i | cut -d"_" -f1)  
-         scanid=$(echo $i | cut -d"_" -f2)  
+        for i in $(cat $slist); do  
+        bblid=$(echo $i | cut -d"_" -f1)  
+        scanid=$(echo $i | cut -d"_" -f2)  
   
 5) Checks for the subject's freesurfer data and if it doesn't exist it prints an error to the screen   
 
@@ -654,27 +654,27 @@ All output from the QA pipeline:
 
 3) create a variable for the final output file and check if that file exists, if it doesn't then output headers to that file  
 
-       file=$outdir/cnr_buckner.csv  
-         
-       #if that output file doesn't exist then  
-       if [ ! -e $file ]; then  
-               
-       #output the headers bblid, scanid and cnr to that file  
-       echo "bblid,scanid,cnr" > $file  
-       fi  
+        file=$outdir/cnr_buckner.csv  
+          
+        #if that output file doesn't exist then  
+        if [ ! -e $file ]; then  
+                
+        #output the headers bblid, scanid and cnr to that file  
+        echo "bblid,scanid,cnr" > $file  
+        fi  
 
 4) loop through subjects and set necessary variables  
 
-       for i in $(cat $slist);do  
+        for i in $(cat $slist);do  
                 
-       #create a variable for the bblid, for the scanid, and print those to the screen  
-       bblid=$(echo $i | cut -d"_" -f1)  
-       scanid=$(echo $i | cut -d"_" -f2)  
-       echo "working on subject $bblid $scanid"  
-                
-       #create variables for the surf and mri output directories which hold freesurfer output in each subject's freesurfer directory  
-       surf=`ls -d $SUBJECTS_DIR/$i/surf`  
-       mri=`ls -d $SUBJECTS_DIR/$i/mri`  
+        #create a variable for the bblid, for the scanid, and print those to the screen  
+        bblid=$(echo $i | cut -d"_" -f1)  
+        scanid=$(echo $i | cut -d"_" -f2)  
+        echo "working on subject $bblid $scanid"  
+                 
+        #create variables for the surf and mri output directories which hold freesurfer output in each subject's freesurfer directory  
+        surf=`ls -d $SUBJECTS_DIR/$i/surf`  
+        mri=`ls -d $SUBJECTS_DIR/$i/mri`  
 
 5) check if the subject's data is in the output file already and if it's not then run FreeSurfer's mri_cnr command and output the data to val.txt  
 
@@ -695,7 +695,7 @@ All output from the QA pipeline:
   
 7) remove the temporary val.txt file  
 
-rm -f val.txt  
+`rm -f val.txt`    
 
 
 ### Create SNR csv  
@@ -846,10 +846,10 @@ rm -f val.txt
 
 10) Count the number of outlier flags and check if this number is above the sd threshold for each subject  
 
-       noutliers.flags<-grep('noutlier', names(full), value=T)  
-                
-       #check if the number of outlier flags is above the standard deviation threshold for the data set  
-       full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)  
+        noutliers.flags<-grep('noutlier', names(full), value=T)    
+                 
+        #check if the number of outlier flags is above the standard deviation threshold for the data set    
+        full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)    
 
 11) Write out the flagged data file and print to the screen where the file was output (will append the subject count to the file name)  
 
