@@ -206,11 +206,68 @@ The result of this script is that there is no longer processed Freesurfer data i
        done  
 
 
+***
+
+# Extract data for olfactory and orbital sulci and output into an aggregate file 
+
+**Script:** /import/monstrum/ONM/scripts/structural/freesurfer/extract_cortial_thickness_sulc_label.sh   
+
+**Requires:**  
+ * path to the ONM subjects (SUBJECTS_DIR)  
+    * export SUBJECTS_DIR="/import/monstrum/ONM/subjects"  
+ * path to the subject's MPRAGE freesurfer directory (surfdir)      
+
+**Steps:**  
+
+1) Loop through subjects and set necessary variables
+
+        # set the env variable for subjects dir used by freesurfer  
+        export SUBJECTS_DIR="/import/monstrum/ONM/subjects"  
+                  
+        #move into the subjects directory for ONM  
+        cd "$SUBJECTS_DIR"  
+                  
+        #for each ONM subject  
+        for i in *_*  
+        do  
+          
+        #create variable for freesurfer directory for that subject  
+        surfdir=`ls -d "$i"/*MPRAGE*moco3/freesurfer`  
+
+2) if the subject's data isn't in the aggregated output file then  
+
+`if ! grep -q $i /import/monstrum/ONM/group_results/freesurfer/olf_orb_avg_cort_thick.txt`  
+`then`  
+
+3) get the thickness for the left and right olfactory and orbital sulci, and create variables with that information  
+
+        lorbth=`mris_anatomical_stats -l "$SUBJECTS_DIR"/"$surfdir"/rois_turetsky/lh.S_orbital-H_Shaped.label $surfdir lh|grep thickness|sed 's/ //g'|cut -d"=" -f2`  
+        rorbth=`mris_anatomical_stats -l "$SUBJECTS_DIR"/"$surfdir"/rois_turetsky/rh.S_orbital-H_Shaped.label $surfdir rh|grep thickness|sed 's/ //g'|cut -d"=" -f2`  
+        lolfth=`mris_anatomical_stats -l "$SUBJECTS_DIR"/"$surfdir"/rois_turetsky/lh.S_orbital_med-olfact.label $surfdir lh|grep thickness|sed 's/ //g'|cut -d"=" -f2`  
+        rolfth=`mris_anatomical_stats -l "$SUBJECTS_DIR"/"$surfdir"/rois_turetsky/rh.S_orbital_med-olfact.label $surfdir rh|grep thickness|sed 's/ //g'|cut -d"=" -f2`   
+
+4) output that data to the aggregate output file  
+
+`echo $i $lorbth $rorbth $lolfth $rolfth >> /import/monstrum/ONM/group_results/freesurfer/olf_orb_avg_cort_thick.txt`  
+
+5) if the data already existed in the file then skip the subject and move to the next subject  
+
+        #print to the screen when that subject is done  
+        echo ".........." $i "...done"  
+                  
+        #if their data was already found in the output file then don't process and print that they were already run to the screen  
+        else  
+        echo $i "already run"  
+        fi  
+        done  
+
+***
 
 
 
 
 ***
+
 
 # QA Pipeline:
 
@@ -899,4 +956,6 @@ All output from the QA pipeline:
 
 **Notes:**  
  * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)
+
+
 
