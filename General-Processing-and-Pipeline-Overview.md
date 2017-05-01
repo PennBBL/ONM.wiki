@@ -115,7 +115,7 @@ These steps and scripts are to be run after doing the following steps:
    * script: /import/monstrum/ONM/scripts/DWI/csf_mask.sh  
 
 6) Finally, run the ADC registration script which will register the DWI image and also extract DWI data from the olfactory bulbs if they have been drawn  
-  * script: /import/monstrum/ONM/scripts/DWI/adc_registration.sh  
+   * script: /import/monstrum/ONM/scripts/DWI/adc_registration.sh  
 
 
 
