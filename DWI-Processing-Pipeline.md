@@ -355,7 +355,7 @@ For example:
         bulb_dir=ls -d $i/*t2*BULB*2  
         mprage_dir=ls -d $i/*MPRAGE*moco3/nifti  
 
-Note: you will have to toggle this next chunk of code to set the MPRAGE nifti file, if you know what the MPRAGE nifti for the subjects to be processed is called then you can run the script once with that MPRAGE line included, otherwise you will have to comment one out and toggle them and run the script twice  
+**Note:** you will have to toggle this next chunk of code to set the MPRAGE nifti file, if you know what the MPRAGE nifti for the subjects to be processed is called then you can run the script once with that MPRAGE line included, otherwise you will have to comment one out and toggle them and run the script twice  
 
 `#mprage_nifti=ls -d $mprage_dir/*MPRAGE_TI1110_ipat2_moco3.nii.gz`  
 `mprage_nifti=ls -d $mprage_dir/*MPRAGE_TI1110_ipat2_moco3_SEQ*[!_to_std_sub].nii.gz`  
