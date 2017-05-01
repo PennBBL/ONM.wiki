@@ -120,6 +120,9 @@ The aforementioned scripts do the following:
   * The script run to create the masks to be run  
       `/import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh`  
 
+* More information on fslview can be found at:  
+     *  [https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro/#fslview)  
+     *  https://www.youtube.com/watch?v=Fju5wlTAEOI  
 
 **Steps:**  
 
@@ -137,11 +140,11 @@ The aforementioned scripts do the following:
 4) Once you have chosen the best mask, record the subject ID and mask list number in the mask list and save it 
 
 `gedit /import/monstrum/ONM/scripts/DWI/mask_list.txt`  
+
+For example:  
 `132641	10452	3`  
 `119791	10473	2`  
 `81659	10500	2`    
-
-
 
 ***  
 
@@ -218,6 +221,41 @@ The aforementioned scripts do the following:
 ***
 
 # Draw CSF Mask  
+
+**Requires:**  
+  * The script run to create the masks to be run  
+      `/import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh`  
+
+**Steps:**  
+
+1) Move into the subject's DWI directory and open the subject's ADC rescaled image (*_ADC_rescaled.nii.gz). For example:    
+
+`cd /import/monstrum/ONM/subjects/116360_9425/8_dwi_ADC_map/nifti`  
+`fslview 009425_ADC_rescaled.nii.gz &`  
+
+2) Create a mask by first selecting the ADC image you loaded then either press control + C or click File > Create Mask. You will now see a new image (which is blank) loaded on top of your ADC image with the name "-mask" appended to the ADC file name. This is the image which will contain your CSF drawing.
+
+![](https://github.com/PennBBL/ONM/blob/master/adc_rescale.png)
+
+3) Move through the coronal image until the ventricles are visible and at their largest. Click the cursor in the right ventricle CSF. Note that in FSL right and left hemisphere are denoted with the R and L on the sides of the screen. S means superior, I is inferior, A is anterior and P is posterior. 
+
+![](https://github.com/PennBBL/ONM/blob/master/adc_csf.png)  
+
+4) Make sure your mask image is overlaid on ("on top of") the ADC image and select the mask image. Click the pencil icon and set the value in the Pen Value text box to 1, it will appear red when you draw.
+
+![](https://github.com/PennBBL/ONM/blob/master/adc_mask_select.png)    
+
+![](https://github.com/PennBBL/ONM/blob/master/bulb_step4_right_bulb.png)  
+
+5) Draw a 4x3 voxel box in the right CSF ventricle, be careful not to draw any voxels that are not CSF
+
+![](https://github.com/PennBBL/ONM/blob/master/adc_csf_drawn.png)
+
+6) Save the participant’s CSF drawing in the subject's DWI directory by selecting the mask and then clicking File > Save As. Name the file "00[scanid]_CSF_mask.nii.gz". For example:   
+
+  `/import/monstrum/ONM/subjects/116360_9425/8_dwi_ADC_map/nifti/009425_CSF_mask.nii.gz`  
+
+
 
 
 
