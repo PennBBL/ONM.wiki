@@ -57,8 +57,6 @@ This script is to be run after doing the following steps:
       * /import/monstrum/ONM/group_results/freesurfer/working_subjects    
   * DTI processing finished running   
 
-**Note:** this script doesn't run any post-processing for DWI as there are many intermediary steps. Please see the [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline) for next steps for DWI processing.  
-
 **Steps:**  
 
 1) First it will run the script to extract DTI QA metrics, then submit and run bedpostx, and submit TBSS  
@@ -91,7 +89,33 @@ This script is to be run after doing the following steps:
        `done  `  
 
  
+***
 
+# **DWI Steps:**  
+
+**Note:** the aggregate pipeline scripts above don't run any post-processing for DWI as there are many intermediary steps. Please see the [DWI Processing Pipeline Wiki](https://github.com/PennBBL/ONM/wiki/DWI-Processing-pipeline) for detailed information on the following scripts and steps.  
+
+These steps and scripts are to be run after doing the following steps:  
+   * The data is downloaded from xnat onto monstrum using the download script mentioned above.  
+   * The olfactory bulbs have been hand drawn if you want to extract DWI data from the bulbs  
+
+**Steps:**  
+
+1) First, run the script to create iterative masks for the DWI bet image 
+   * script: /import/monstrum/ONM/scripts/DWI/dwi_iterative_masking.sh    
+
+2) Next, choose the appropriate mask and write the subject id and mask chosen in /import/monstrum/ONM/scripts/DWI/mask_list.txt  
+
+3) Then you can run the script to mask the DWI image with that chosen mask  
+   * script: /import/monstrum/ONM/scripts/DWI/dwi_mask_images.sh  
+
+4) Then hand draw a mask of a few CSF voxels from the registered mask and save this  
+
+5) Running the next script will take that CSF mask and threshold the rescaled and DWI images 
+   * script: /import/monstrum/ONM/scripts/DWI/csf_mask.sh  
+
+6) Finally, run the ADC registration script which will register the DWI image and also extract DWI data from the olfactory bulbs if they have been drawn  
+  * script: /import/monstrum/ONM/scripts/DWI/adc_registration.sh  
 
 
 
