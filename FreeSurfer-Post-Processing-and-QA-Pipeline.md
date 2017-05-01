@@ -452,11 +452,11 @@ The result of this script is that there is no longer processed Freesurfer data i
 **Requires:**  
 * subject list in the form of a text file (slist)     
     * slist=/import/monstrum/ONM/redcap/subject_variables/bblid_scanid.csv    
-* FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)    
-    * export SUBJECTS_DIR=/import/monstrum/ONM/group_results/freesurfer/subjects  
-    * export QA_TOOLS=/import/monstrum/Applications/freesurfer/QAtools_v1.1  
-    * export FREESURFER_HOME=/import/monstrum/Applications/freesurfer.old/  
-    * export PATH=$FREESURFER_HOME/bin/:$PATH  
+* FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)      
+        export SUBJECTS_DIR=/import/monstrum/ONM/group_results/freesurfer/subjects    
+        export QA_TOOLS=/import/monstrum/Applications/freesurfer/QAtools_v1.1    
+        export FREESURFER_HOME=/import/monstrum/Applications/freesurfer.old/    
+        export PATH=$FREESURFER_HOME/bin/:$PATH    
 
 The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
@@ -642,11 +642,11 @@ All output from the QA pipeline:
 
 1)  set necessary variables passed from wrapper script  
 
-       export SUBJECTS_DIR=$2  
-       slist=$1  
-         
-       #create a variable which gets the output directory in the group results freesurfer directory under stats  
-       outdir=$SUBJECTS_DIR/../stats/cnr  
+        export SUBJECTS_DIR=$2    
+        slist=$1    
+                   
+        #create a variable which gets the output directory in the group results freesurfer directory under stats    
+        outdir=$SUBJECTS_DIR/../stats/cnr    
   
 2) check if the output directory for cnr exists and if not then make one  
 
