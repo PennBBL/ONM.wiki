@@ -1,6 +1,12 @@
 # **How to Draw Olfactory Sulci**
 
-This wiki details the steps to hand draw olfactory sulci on structural MPRAGE scans in the application ImageJ for ONM. This is done to obtain mean length of olfactory sulci.
+This wiki details the steps to hand draw olfactory sulci on structural MPRAGE scans in the application ImageJ for ONM. This is done to obtain mean length of olfactory sulci.  
+
+There are 15 ONM subjects copied for training purposes into the directory:  
+
+`/import/monstrum/ONM/how_to_images/training_subjects`  
+
+The file /import/monstrum/ONM/how_to_images/training_subjects/MQ_measurements.csv lists the subject ids, left and right mean sulcal length, and starting and stopping slice for each subject in the training set. The purpose of this training set is to give trainees subjects to test their sulcal drawing ability against established measurements. After practicing on some other subjects, trainees should complete at least 10 of the subjects in the training set in the directory mentioned above (they can save their measurements in each subject's directory with their initials appended), and then test the correlation or inter-rater reliability between their sulcal measurements and the established measurements in the MQ_measurements.csv.   
 
 # Setting up ImageJ:
 
