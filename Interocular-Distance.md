@@ -12,30 +12,21 @@ See wiki [Olfactory Bulb Drawing and Measurement](https://github.com/PennBBL/ONM
 
 2) Create a 'mask' of original data on which to draw interlens distance.  
 
-3) On the axial slice locate the medial slice running through the lens 
-of the eye (or nearest slice on which both left and right lenses are 
-visible). 
+3) On the axial slice locate the medial slice running through the lens of the eye (or nearest slice on which both left and right lenses are visible). 
 
-4) On the coronal slice draw a straight line (label with #1 red color in 
-FSL) from the middle of the right lens to the middle of the left lens 
-(adjust location of start/end point to ensure drawing a straight line).   
+4) On the coronal slice draw a straight line (label with #1 red color in FSL) from the middle of the right lens to the middle of the left lens (adjust location of start/end point to ensure drawing a straight line).   
 
 Interlens lenth complete. Save as BBLID_interlens.nii.gz and close.  
 
 5) Create a 'mask' of original data on which to draw interorbit distance.  
 
-6) Move posterior to the lens approximately 7-8 slices (7-8mm) until 
-reaching the nasal bone (white structure below the orbital frontal 
-cortex/olfactory bulbs--bulbs not necessarily visible).  
+6) Move posterior to the lens approximately 7-8 slices (7-8mm) until reaching the nasal bone (white structure below the orbital frontal cortex/olfactory bulbs--bulbs not necessarily visible).  
 
-7) Draw a straight line (label with #9 yellow color in FSL) from the 
-outer most region of the right orbit to the outer most region of the 
-left orbit, transvering once slice superior to the nasal bone (Cheung et 
-al., 2011). Interorbit length complete.Save as BBLID_interorbit.nii.gz 
-and close.  
+7) Draw a straight line (label with #9 yellow color in FSL) from the outer most region of the right orbit to the outer most region of the left orbit, transvering once slice superior to the nasal bone (Cheung et al., 2011).  
 
-8) Use fslstats to calculate number of voxels (since 1mmx1mmx1mm) 
-distance (in mm) will equal number of voxels.  
+Interorbit length complete.Save as BBLID_interorbit.nii.gz and close.  
+
+8) Use fslstats to calculate number of voxels (since 1mmx1mmx1mm) distance (in mm) will equal number of voxels.  
 
 
 
