@@ -8,9 +8,11 @@ See wiki [Olfactory Bulb Drawing and Measurement](https://github.com/PennBBL/ONM
 
 ## **Output:**  
 
-* Subject-specific inter orbital distance masks: 
+* Subject-specific inter orbital distance masks:   
+
   `BBLID_interorbit.nii.gz`  
-* Subject-specific inter lens distance masks: 
+* Subject-specific inter lens distance masks:   
+
   `BBLID_interlens.nii.gz`  
 
 ## **Steps:**
